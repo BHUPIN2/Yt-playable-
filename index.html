@@ -3,18 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#cbe5d9">
   <meta name="description" content="One rope. One perfect moment. Swing between floating islands in this tiny, joyful arcade adventure.">
   <title>Swingline — One perfect moment</title>
+  <script src="https://www.youtube.com/game_api/v1"></script>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTciIGZpbGw9IiMyNDRmNDAiLz48cGF0aCBkPSJNNDIgNSAyOSAzMyIgc3Ryb2tlPSIjZmZlZGIwIiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIyMCIgeT0iMjkiIHdpZHRoPSIyNSIgaGVpZ2h0PSIyNiIgcng9IjExIiBmaWxsPSIjZWQ3NjUwIi8+PHJlY3QgeD0iMjMiIHk9IjM0IiB3aWR0aD0iMjAiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSIjZmZmMGNlIi8+PGNpcmNsZSBjeD0iMzUiIGN5PSIzOSIgcj0iMiIgZmlsbD0iIzI0NGY0MCIvPjwvc3ZnPgo=" type="image/svg+xml">
   <style>
-:root{font-family:ui-rounded,"Trebuchet MS",Arial,sans-serif;color:#203f38;background:#cbe5d9;font-synthesis:none;--ink:#203f38;--paper:#fffbec;--coral:#eb6746;--muted:#527169}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}body{touch-action:none;-webkit-user-select:none;user-select:none}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:0}button:focus-visible{outline:3px solid #234a40;outline-offset:5px}button:active{transform:translateY(2px)}button:disabled{cursor:default}button[hidden],[hidden]{display:none!important}#game{position:relative;width:100%;height:100%;height:100dvh;min-height:180px;isolation:isolate}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#cbe5d9}.mini-mark{font-size:68px;font-weight:900;letter-spacing:-10px}#loading p{font-size:16px}#topbar{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:max(25px,env(safe-area-inset-top)) max(38px,env(safe-area-inset-right)) 16px max(38px,env(safe-area-inset-left));height:95px;z-index:4;pointer-events:none}.brand{font-size:27px;font-weight:900;letter-spacing:-1.4px;background:transparent;color:var(--ink);padding:8px 0;pointer-events:auto}.brand-dot{color:var(--coral)}.top-actions{display:flex;gap:10px;pointer-events:auto}.round-button{width:44px;height:44px;border:1px solid #2e51432e;border-radius:50%;background:#fffdf078;color:var(--ink);display:grid;place-items:center}.round-button svg{width:21px;height:21px}.round-button.muted{opacity:.55}.round-button.muted:after{content:"";position:absolute;width:25px;height:2px;background:var(--ink);transform:rotate(-45deg)}.menu{position:absolute;inset:0;pointer-events:none}.menu-content{position:absolute;left:8%;top:49%;transform:translateY(-50%);pointer-events:auto}.kicker{font-size:12px;letter-spacing:2.3px;font-weight:700;display:flex;align-items:center;gap:10px}.small-star{color:var(--coral);font-size:24px}h1{font-size:clamp(64px,7.8vw,112px);line-height:.98;letter-spacing:-6px;font-weight:800;margin:22px 0 20px}h1 em{font-style:normal;color:var(--coral)}.intro{font-size:18px;line-height:1.65;color:#496b60;margin:0 0 25px}.primary{display:flex;align-items:center;justify-content:center;gap:35px;min-height:57px;width:235px;padding:15px 23px;border-radius:15px;background:var(--coral);color:#fffbed;box-shadow:0 5px 0 #b84c33;font-size:19px;font-weight:800;transition:filter .15s}.primary:hover{filter:brightness(1.04)}.primary:active{box-shadow:0 2px 0 #b84c33;transform:translateY(3px)}.play-glyph{font-size:15px}.daily-button{background:transparent;display:flex;align-items:center;gap:10px;color:var(--ink);height:48px;margin-top:15px;font-size:15px;font-weight:700;padding:0 4px}.daily-icon{font-size:23px;color:#8c6b20}.small-label{font-size:9px;letter-spacing:1px;border:1px solid #496b6045;padding:4px 5px;border-radius:4px}.menu-best{font-size:13px;color:#527169;margin-top:19px;display:flex;align-items:center;gap:8px}.menu-best strong{font-size:16px;color:var(--ink)}.trophy{font-size:19px;color:#947b39}.scene-caption{position:absolute;bottom:25%;right:13%;font-size:10px;letter-spacing:2px;color:#446a5a;display:flex;align-items:center;gap:12px}.caption-line{width:35px;height:1px;background:#446a5a}.menu-footer{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:38px;right:38px;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:1.7px;font-weight:700;color:#355548}.menu-footer b{padding:0 12px}.menu-footer button{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:5px;font-size:13px;letter-spacing:0;pointer-events:auto;padding:10px}#hud{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:24px;align-items:center}.score-group{display:flex;flex-direction:column;align-items:center;min-width:48px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px}.score-group strong{font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}.hud-divider{height:28px;width:1px;background:#28544130}#route{position:absolute;left:38px;top:122px;display:flex;flex-direction:column;gap:7px;font-size:12px;letter-spacing:1.3px}#zone{font-weight:700}#islands{color:#527169;font-size:13px;letter-spacing:0}#toast{position:absolute;left:50%;top:25%;transform:translate(-50%,10px);opacity:0;color:#244e3e;text-align:center;font-weight:900;font-size:clamp(24px,4vw,42px);letter-spacing:-1px;white-space:nowrap;transition:opacity .18s,transform .18s;pointer-events:none;text-shadow:0 2px #fff7e8aa}#toast.visible{opacity:1;transform:translate(-50%,0)}#toast small{display:block;font-size:13px;letter-spacing:1px;margin-top:6px;font-weight:700}#combo{position:absolute;right:38px;top:122px;color:#a9472f;font-size:14px;font-weight:800}.bottom-bar{position:absolute;bottom:max(48px,env(safe-area-inset-bottom));left:38px;right:38px;display:flex;justify-content:space-between;align-items:center;gap:20px}.control-copy{display:flex;flex-direction:column;gap:6px}.control-copy span:first-child{font-size:19px;font-weight:800;letter-spacing:-.3px}.control-copy span:last-child{font-size:13px;color:#426655}.swing-button{min-width:215px;min-height:70px;background:#244f40;color:#fff9df;box-shadow:0 5px 0 #123629;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:15px 25px;touch-action:none}.swing-button span:first-child{font-size:15px;font-weight:900;letter-spacing:1px}.swing-button span:last-child{font-size:10px;letter-spacing:1.6px;color:#d7e1bd}.swing-button.last-pass{background:#b64730;box-shadow:0 5px 0 #812a19}.swing-button.last-pass span:last-child{color:#fff8dc}.swing-button.flying{opacity:.7}#route-note{position:absolute;bottom:19px;left:38px;color:#416253;font-size:11px;max-width:60%}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#244e3e33;backdrop-filter:blur(7px);z-index:10;padding:18px;overflow:auto;touch-action:pan-y}.modal{background:var(--paper);border:1px solid #fffef1;border-radius:26px;box-shadow:0 22px 70px #1b3e3b26;width:min(420px,100%);max-height:100%;overflow:auto;padding:35px;text-align:center;color:var(--ink)}.modal .kicker{justify-content:center;font-size:11px;letter-spacing:1.5px}.modal h2{font-size:39px;letter-spacing:-1.8px;line-height:1.05;margin:17px 0 12px}.modal p{font-size:15px;line-height:1.55;color:#577269;margin:10px 0 21px}.modal .primary{width:100%;margin:12px 0}.secondary{width:100%;padding:13px;color:var(--ink);background:transparent;font-size:14px;min-height:44px}.result-score{font-size:70px;line-height:1.1;font-weight:900;letter-spacing:-3px}.result-label{font-size:10px;letter-spacing:2px;color:#577269}.result-stats{display:flex;justify-content:center;gap:0;margin:22px 0;border-top:1px solid #dfe5cc;border-bottom:1px solid #dfe5cc;padding:15px 0}.result-stats div{flex:1;display:flex;flex-direction:column;gap:5px}.result-stats strong{font-size:21px}.result-stats span{font-size:11px;color:#577269}.setting{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:14px 0;text-align:left}.setting button{background:#e7ecd6;border-radius:8px;padding:10px 14px;min-width:65px;color:var(--ink);font-weight:700}.how-steps{list-style:none;padding:0;text-align:left;counter-reset:steps}.how-steps li{position:relative;counter-increment:steps;padding:5px 0 15px 41px;font-size:14px;line-height:1.5;color:#527169}.how-steps li:before{content:counter(steps);position:absolute;left:0;top:6px;width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:#e6ecd5;color:var(--ink);font-weight:800}.how-steps strong{color:var(--ink);display:block}.saved-note{font-size:12px!important;margin-bottom:0!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(min-aspect-ratio:2/1){.menu-content{top:48%;left:9%}h1{font-size:clamp(55px,10vh,100px);margin:12px 0}.intro{font-size:16px;margin-bottom:15px}.menu-best{margin-top:7px}.daily-button{margin-top:9px}.scene-caption{bottom:20%}.menu-footer{bottom:16px}}
-@media(max-width:700px){#topbar{padding:16px 20px;height:77px}.brand{font-size:24px}.top-actions{gap:8px}.round-button{width:42px;height:42px}.menu-content{left:8%;top:15%;transform:none}.kicker{font-size:10px;letter-spacing:1.7px;gap:7px}.small-star{font-size:18px}h1{font-size:clamp(57px,13.6vw,82px);letter-spacing:-4px;margin:14px 0}.intro{font-size:16px;line-height:1.45;margin-bottom:18px}.primary{min-height:53px;width:210px;font-size:17px}.daily-button{font-size:13px;margin-top:11px;height:40px}.menu-best{font-size:12px;margin-top:10px}.scene-caption{display:none}.menu-footer{left:22px;right:22px;bottom:max(15px,env(safe-area-inset-bottom));font-size:8px;letter-spacing:1px;gap:6px}.menu-footer b{padding:0 3px}.menu-footer button{font-size:12px}#hud{gap:13px}.score-group{min-width:37px}.score-group strong{font-size:27px}.eyebrow{font-size:8px;letter-spacing:1px}#route{left:22px;top:100px;font-size:10px;gap:5px}#islands{font-size:12px}#combo{right:22px;top:101px;font-size:12px}#toast{top:24%;font-size:29px}.bottom-bar{left:22px;right:22px;bottom:max(45px,calc(env(safe-area-inset-bottom) + 20px));flex-direction:column;align-items:stretch;gap:16px}.control-copy{text-align:center;gap:4px}.control-copy span:first-child{font-size:18px}.control-copy span:last-child{font-size:12px}.swing-button{min-height:67px;border-radius:16px}#route-note{left:18px;right:18px;bottom:17px;text-align:center;font-size:10px;max-width:none}.modal{padding:27px}.modal h2{font-size:35px}#play-ui~.overlay{background:#244e3e44}}
-@media(max-width:700px) and (min-height:750px){.menu-content{top:14%}h1{font-size:clamp(64px,16vw,82px)}}
-@media(max-height:560px){#topbar{height:65px;padding:10px 20px}.brand{font-size:22px}.round-button{width:39px;height:39px}.menu-content{left:8%;top:49%;transform:translateY(-50%)}.kicker{font-size:9px}h1{font-size:55px;letter-spacing:-3px;margin:10px 0}.intro{font-size:13px;margin:0 0 13px}.primary{min-height:44px;width:200px;font-size:15px;padding:10px 18px}.daily-button{height:32px;margin-top:7px;font-size:12px}.menu-best{margin-top:3px;font-size:10px}.menu-footer{bottom:5px;font-size:9px}#route{top:77px;left:22px;gap:3px}#combo{top:78px;right:22px}.bottom-bar{left:22px;right:22px;bottom:21px;flex-direction:row;align-items:center}.control-copy{text-align:left}.control-copy span:first-child{font-size:15px}.control-copy span:last-child{font-size:11px}.swing-button{min-height:53px;min-width:190px;padding:10px 16px}.swing-button span:first-child{font-size:12px}.swing-button span:last-child{font-size:8px}#route-note{bottom:5px;text-align:left;font-size:9px;max-width:60%}#toast{top:20%;font-size:25px}#hud .score-group strong{font-size:24px}.modal{padding:20px;max-width:400px}.modal h2{font-size:28px;margin:10px 0}.result-score{font-size:45px}.result-stats{margin:12px 0;padding:10px 0}.modal p{margin:8px 0 13px;font-size:13px}.modal .primary{width:100%}}
-@media(max-width:380px){#hud{left:49%;gap:7px}.score-group{min-width:29px}.brand{font-size:21px}#topbar{padding-left:15px;padding-right:15px}.top-actions{gap:5px}.round-button{width:36px;height:36px}.menu-content{left:7%}h1{font-size:58px}.intro{font-size:14px}.bottom-bar{left:16px;right:16px}.control-copy span:first-child{font-size:16px}}
-@media(max-height:380px){.kicker,.menu-best,.scene-caption{display:none}h1{font-size:42px}.menu-footer{bottom:1px}.intro{font-size:12px;margin-bottom:9px}.primary{min-height:37px}.daily-button{margin-top:4px}.menu-content{top:47%}#route{top:60px}#combo{top:62px}.control-copy{display:none}.bottom-bar{justify-content:flex-end;bottom:12px}#route-note{max-width:50%;font-size:9px}#toast{top:18%}}
+:root{font-family:ui-rounded,"Trebuchet MS",Arial,sans-serif;color:#203f38;background:#cbe5d9;font-synthesis:none;--ink:#203f38;--paper:#fffbec;--coral:#eb6746;--muted:#527169}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{-webkit-user-select:none;user-select:none}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:0}
+button:focus-visible{outline:3px solid #234a40;outline-offset:5px}
+button:active{transform:translateY(2px)}
+button:disabled{cursor:default}
+button[hidden],[hidden]{display:none!important}
+#game{position:relative;width:100%;height:100%;height:100dvh;min-height:180px;isolation:isolate}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#cbe5d9}
+.mini-mark{font-size:68px;font-weight:900;letter-spacing:-10px}
+#loading p{font-size:16px}
+#topbar{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:max(25px,env(safe-area-inset-top)) max(38px,env(safe-area-inset-right)) 16px max(38px,env(safe-area-inset-left));height:95px;z-index:4;pointer-events:none}
+.brand{font-size:27px;font-weight:900;letter-spacing:-1.4px;background:transparent;color:var(--ink);padding:8px 0;pointer-events:auto}
+.brand-dot{color:var(--coral)}
+.top-actions{display:flex;gap:10px;pointer-events:auto}
+.round-button{width:44px;height:44px;border:1px solid #2e51432e;border-radius:50%;background:#fffdf078;color:var(--ink);display:grid;place-items:center}
+.round-button svg{width:21px;height:21px}
+.round-button.muted{opacity:.55}
+.round-button.muted:after{content:"";position:absolute;width:25px;height:2px;background:var(--ink);transform:rotate(-45deg)}
+.menu{position:absolute;inset:0;pointer-events:none}
+.menu-content{position:absolute;left:8%;top:49%;transform:translateY(-50%);pointer-events:auto}
+.kicker{font-size:12px;letter-spacing:2.3px;font-weight:700;display:flex;align-items:center;gap:10px}
+.small-star{color:var(--coral);font-size:24px}
+h1{font-size:clamp(64px,7.8vw,112px);line-height:.98;letter-spacing:-6px;font-weight:800;margin:22px 0 20px}
+h1 em{font-style:normal;color:var(--coral)}
+.intro{font-size:18px;line-height:1.65;color:#496b60;margin:0 0 25px}
+.primary{display:flex;align-items:center;justify-content:center;gap:35px;min-height:57px;width:235px;padding:15px 23px;border-radius:15px;background:var(--coral);color:#fffbed;box-shadow:0 5px 0 #b84c33;font-size:19px;font-weight:800;transition:filter .15s}
+.primary:hover{filter:brightness(1.04)}
+.primary:active{box-shadow:0 2px 0 #b84c33;transform:translateY(3px)}
+.play-glyph{font-size:15px}
+.daily-button{background:transparent;display:flex;align-items:center;gap:10px;color:var(--ink);height:48px;margin-top:15px;font-size:15px;font-weight:700;padding:0 4px}
+.daily-icon{font-size:23px;color:#8c6b20}
+.small-label{font-size:9px;letter-spacing:1px;border:1px solid #496b6045;padding:4px 5px;border-radius:4px}
+.menu-best{font-size:13px;color:#527169;margin-top:19px;display:flex;align-items:center;gap:8px}
+.menu-best strong{font-size:16px;color:var(--ink)}
+.trophy{font-size:19px;color:#947b39}
+.scene-caption{position:absolute;bottom:25%;right:13%;font-size:10px;letter-spacing:2px;color:#446a5a;display:flex;align-items:center;gap:12px}
+.caption-line{width:35px;height:1px;background:#446a5a}
+.menu-footer{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:38px;right:38px;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:1.7px;font-weight:700;color:#355548}
+.menu-footer b{padding:0 12px}
+.menu-footer button{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:5px;font-size:13px;letter-spacing:0;pointer-events:auto;padding:10px}
+#hud{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:24px;align-items:center}
+.score-group{display:flex;flex-direction:column;align-items:center;min-width:48px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px}
+.score-group strong{font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.hud-divider{height:28px;width:1px;background:#28544130}
+#route{position:absolute;left:38px;top:122px;display:flex;flex-direction:column;gap:7px;font-size:12px;letter-spacing:1.3px}
+#zone{font-weight:700}
+#islands{color:#527169;font-size:13px;letter-spacing:0}
+#toast{position:absolute;left:50%;top:25%;transform:translate(-50%,10px);opacity:0;color:#244e3e;text-align:center;font-weight:900;font-size:clamp(24px,4vw,42px);letter-spacing:-1px;white-space:nowrap;transition:opacity .18s,transform .18s;pointer-events:none;text-shadow:0 2px #fff7e8aa}
+#toast.visible{opacity:1;transform:translate(-50%,0)}
+#toast small{display:block;font-size:13px;letter-spacing:1px;margin-top:6px;font-weight:700}
+#combo{position:absolute;right:38px;top:122px;color:#a9472f;font-size:14px;font-weight:800}
+.bottom-bar{position:absolute;bottom:max(48px,env(safe-area-inset-bottom));left:38px;right:38px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.control-copy{display:flex;flex-direction:column;gap:6px}
+.control-copy span:first-child{font-size:19px;font-weight:800;letter-spacing:-.3px}
+.control-copy span:last-child{font-size:13px;color:#426655}
+.swing-button{min-width:215px;min-height:70px;background:#244f40;color:#fff9df;box-shadow:0 5px 0 #123629;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:15px 25px;touch-action:none}
+.swing-button .cut-action{font-size:15px;font-weight:900;letter-spacing:1px}
+.swing-button #swing-key{font-size:10px;letter-spacing:1.6px;color:#d7e1bd}
+.swing-button.last-pass{background:#b64730;box-shadow:0 5px 0 #812a19}
+.swing-button.last-pass #swing-key{color:#fff8dc}
+.swing-button.flying{opacity:.7}
+#route-note{position:absolute;bottom:19px;left:38px;color:#416253;font-size:11px;max-width:60%}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#244e3e33;backdrop-filter:blur(7px);z-index:10;padding:18px;overflow:auto;touch-action:pan-y}
+.modal{background:var(--paper);border:1px solid #fffef1;border-radius:26px;box-shadow:0 22px 70px #1b3e3b26;width:min(420px,100%);max-height:100%;overflow:auto;padding:35px;text-align:center;color:var(--ink)}
+.modal .kicker{justify-content:center;font-size:11px;letter-spacing:1.5px}
+.modal h2{font-size:39px;letter-spacing:-1.8px;line-height:1.05;margin:17px 0 12px}
+.modal p{font-size:15px;line-height:1.55;color:#577269;margin:10px 0 21px}
+.modal .primary{width:100%;margin:12px 0}
+.secondary{width:100%;padding:13px;color:var(--ink);background:transparent;font-size:14px;min-height:44px}
+.result-score{font-size:70px;line-height:1.1;font-weight:900;letter-spacing:-3px}
+.result-label{font-size:10px;letter-spacing:2px;color:#577269}
+.result-stats{display:flex;justify-content:center;gap:0;margin:22px 0;border-top:1px solid #dfe5cc;border-bottom:1px solid #dfe5cc;padding:15px 0}
+.result-stats div{flex:1;display:flex;flex-direction:column;gap:5px}
+.result-stats strong{font-size:21px}
+.result-stats span{font-size:11px;color:#577269}
+.setting{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:14px 0;text-align:left}
+.setting button{background:#e7ecd6;border-radius:8px;padding:10px 14px;min-width:65px;color:var(--ink);font-weight:700}
+.how-steps{list-style:none;padding:0;text-align:left;counter-reset:steps}
+.how-steps li{position:relative;counter-increment:steps;padding:5px 0 15px 41px;font-size:14px;line-height:1.5;color:#527169}
+.how-steps li:before{content:counter(steps);position:absolute;left:0;top:6px;width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:#e6ecd5;color:var(--ink);font-weight:800}
+.how-steps strong{color:var(--ink);display:block}
+.saved-note{font-size:12px!important;margin-bottom:0!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.overlay{backdrop-filter:none}}
 
 /* Wallet, level rewards and the courier shop */
@@ -73,28 +158,266 @@
 .buy{flex:none;min-height:46px;padding:10px 17px;background:#244f40;color:#fffbe9;font-weight:800;border-radius:14px;font-size:15px}
 .buy:disabled{background:#e7eddb;color:#48685b}
 .store .shop-foot{font-size:13px;line-height:1.4;margin:15px 0 0;color:#546f60}
-@media (max-width:850px) {
-  #topbar.in-run .brand{display:none}
-  #topbar.in-run #hud{left:20px;transform:none;gap:14px;position:relative;left:auto;margin-right:auto}
-  #topbar.in-run .wallet{margin:0 12px 0 4px}
+/* Let the scenery bleed to the edges. Only interactive content needs the insets. */
+:root {
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  --gutter:clamp(12px,4.8vw,24px);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
 }
-@media (max-width:560px){
-  #topbar{padding-left:16px;padding-right:16px}
-  #topbar .wallet{margin:0 8px}
-  #topbar.in-run .wallet{margin-right:8px}
-  .shop-link,.wallet{padding:0 12px;min-height:39px;gap:7px;font-size:14px}
-  .shop-link svg{width:17px}
-  .coin-icon{width:16px;height:16px}
-  #zone{font-size:11px;letter-spacing:.5px}
-  #combo{font-size:10px;top:119px}
-  #hatch{top:23%;gap:10px;padding:10px 18px 10px 10px}
-  #hatch strong{font-size:21px}
-  #hatch-icon{width:48px;height:48px}
-  .overlay{padding:10px}
-  .modal.store{padding:18px 16px;border-radius:23px}
-  .store-top{gap:8px}.store-top h2{font-size:26px;letter-spacing:-1.1px}
+body{touch-action:auto;-webkit-touch-callout:none}
+#game{padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
+#world,#play-ui{touch-action:none}
+#topbar.in-run{pointer-events:auto;touch-action:none}
+#topbar .wallet{min-width:0}
+#balance{overflow:hidden;text-overflow:ellipsis}
+#topbar button,.top-actions,.score-group{flex-shrink:0}
+.round-button{position:relative}
+#home-brand{min-height:44px}
+#home-brand:disabled{opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+.cut-action{display:flex;align-items:center;gap:9px}
+.swing-button.flying #swing-key,.swing-button.flying svg,.help-icon,.touch-key{display:none}
+.swing-button:active{box-shadow:0 2px 0 #123629}
+.swing-button.flying{transform:none}
+.setting button,.close-shop,.menu-footer button,.shop-row{min-height:44px}
+.shop-tabs button{min-width:50px}
+.close-shop{width:44px;flex:none}
+.overlay{padding:calc(12px + var(--safe-top)) calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(12px + var(--safe-left));overflow:hidden}
+.modal{min-height:0;max-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal .primary{min-height:50px;gap:14px}
+@media (pointer:coarse), (max-width:850px), (max-height:600px), (orientation:portrait){
+  .desktop-key{display:none}.touch-key{display:inline}
+  .swing-button #swing-key{font-size:13px;letter-spacing:.25px;color:#eef4d9}
+  .overlay{backdrop-filter:none;background:#143f3663}
+}
+@media (max-width:1100px){
+  #topbar.in-run .brand{display:none}
+  #topbar.in-run #hud{position:static;transform:none;gap:14px;margin-right:auto}
+}
+@media (max-width:850px), (max-height:600px), (orientation:portrait){
+  #game{--compact:1;--header:68px;--bottom:calc(var(--safe-bottom) + clamp(14px,3vh,30px))}
+  #topbar{
+    left:var(--safe-left);right:var(--safe-right);top:var(--safe-top);
+    padding:0 var(--gutter);height:var(--header);gap:8px
+  }
+  .brand{font-size:clamp(21px,6vw,27px);letter-spacing:-1.25px}
+  .top-actions{gap:8px}
+  .shop-link,.wallet{min-height:40px;padding:0 12px;gap:7px;font-size:14px}
+  .shop-link{min-height:44px}
+  #topbar .wallet{margin:0}
+  .coin-icon{width:17px;height:17px}
+  .shop-link svg{width:18px}
+  .round-button{background:#fffdf097}
+  #topbar.in-run #hud{position:static;transform:none;gap:12px;margin-right:auto}
+  #topbar.in-run .brand{display:none}
+  #hud .score-group{min-width:38px}
+  .score-group strong{font-size:25px;line-height:1.12}
+  .eyebrow{font-size:9px;letter-spacing:1.4px}
+
+  /* The two action rows stay under the animated preview, even on short phones. */
+  .menu{
+    left:calc(var(--safe-left) + var(--gutter));right:calc(var(--safe-right) + var(--gutter));
+    top:calc(var(--safe-top) + var(--header));bottom:var(--bottom);
+    max-width:500px;margin:auto;display:grid;align-items:center;
+    grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr auto auto auto;
+    column-gap:10px;row-gap:0;text-align:center;
+  }
+  .menu-content,.menu-footer{display:contents}
+  .menu-content .kicker,.intro span,.menu-footer>span,.scene-caption,.small-label{display:none}
+  .menu-heading{grid-column:1/-1;grid-row:1;padding:clamp(6px,2.5vh,32px) 0 4px}
+  h1{font-size:min(15.3vw,8.2vh,79px);letter-spacing:-.066em;line-height:.97;margin:0;white-space:nowrap}
+  .intro{font-size:clamp(14px,3.8vw,17px);line-height:1.3;margin:clamp(9px,1.7vh,17px) 0 0}
+  .menu-best{grid-column:1/-1;grid-row:3;justify-content:center;color:#24493e;margin:0 0 13px;font-size:14px;font-weight:600;gap:7px}
+  .trophy{color:#865621}
+  .menu-best strong{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+  .menu button{pointer-events:auto}
+  #play{grid-row:4;grid-column:1/-1;margin:0 0 16px;width:100%;height:clamp(54px,7.7vh,70px);min-height:0;gap:18px;font-size:21px;border-radius:19px}
+  #daily,#how{
+    grid-row:5;display:flex;align-items:center;justify-content:center;gap:7px;height:clamp(46px,6vh,54px);
+    padding:0 3px;margin:0;background:#fffcf0de;border:1px solid #fffff090;border-radius:15px;
+    text-decoration:none;white-space:nowrap;color:var(--ink);font-size:clamp(13px,3.85vw,16px);font-weight:700
+  }
+  #daily{grid-column:1}#how{grid-column:2}
+  .help-icon{display:block}
+  .daily-icon{color:#9a681e}
+
+  #route,#combo,#toast,#hatch{left:calc(50% + (var(--safe-left) - var(--safe-right))/2)}
+  #route,#combo{width:max-content;max-width:100%;text-align:center;transform:translateX(-50%)}
+  #route{top:calc(var(--safe-top) + var(--header) + clamp(4px,1.6vh,20px));gap:5px}
+  #zone{font-size:12px;letter-spacing:1.15px}
+  #islands{font-size:13px}
+  #combo{top:calc(var(--safe-top) + var(--header) + clamp(4px,1.6vh,20px) + 43px);font-size:12px;letter-spacing:1px}
+  #toast,#hatch{top:var(--feedback-y,24%)}
+  #toast{font-size:clamp(25px,7vw,33px);max-width:96%}
+  #toast small{font-size:11px;margin-top:4px}
+  #hatch{padding:9px 15px 9px 9px;gap:10px;border-radius:18px}
+  #hatch-icon{width:46px;height:46px}
+  #hatch strong{font-size:20px}
+  .bottom-bar{
+    bottom:var(--bottom);left:calc(var(--safe-left) + var(--gutter));right:calc(var(--safe-right) + var(--gutter));
+    max-width:490px;margin:auto;flex-direction:column;align-items:stretch;gap:clamp(12px,2.3vh,19px);
+  }
+  .control-copy{gap:5px;text-align:center;line-height:1.2}
+  .control-copy span:first-child{font-size:clamp(18px,5.3vw,23px);letter-spacing:-.6px}
+  .control-copy span:last-child{font-size:clamp(13px,3.8vw,16px);color:#32564a}
+  .swing-button{height:clamp(66px,9vh,84px);min-height:0;min-width:0;padding:6px;gap:3px;border-radius:21px}
+  .swing-button .cut-action{font-size:17px;letter-spacing:1.2px}
+  .swing-button.flying{opacity:.92}
+  #route-note{
+    bottom:var(--note-y,25%);left:var(--safe-left);right:var(--safe-right);
+    max-width:none;font-size:13px;text-align:center;color:#21463c;font-weight:700
+  }
+  #route-note:not(:empty){background:#fffbead9;max-width:max-content;margin:auto;padding:6px 13px;border-radius:14px}
+}
+@media (max-width:375px){
+  #game{--gutter:12px}
+  #topbar,.top-actions{gap:6px}
+  #topbar .wallet,#topbar .shop-link{padding-inline:9px;gap:6px;font-size:13px}
+  #topbar.in-run #hud{gap:8px}
+  .score-group strong{font-size:22px}
+  .brand{font-size:21px}
+  #daily,#how{gap:5px}
+  #daily svg,#how svg{width:17px}
+  #toast small{font-size:10px}
+}
+@media (max-width:349px){
+  .shop-link svg{display:none}
+  .shop-link{min-width:55px;justify-content:center}
+  #zone{letter-spacing:.6px}
+  .eyebrow{font-size:8px}
+  #topbar.in-run #hud{gap:6px}
+  #topbar.in-run .wallet{padding-inline:7px}
+}
+@media (max-height:700px) and (orientation:portrait){
+  #game{--header:62px;--bottom:calc(var(--safe-bottom) + 14px)}
+  .menu-heading{padding-top:6px}
+  .menu-best{margin-bottom:8px;font-size:13px}
+  #play{height:52px;margin-bottom:14px;font-size:19px}
+  #daily,#how{height:44px}
+  #route{top:calc(var(--safe-top) + var(--header) + 2px)}
+  #islands{display:none}
+  #combo{top:calc(var(--safe-top) + var(--header) + 20px);font-size:10px}
+  #toast{font-size:23px}
+  #hatch{padding:6px 12px;gap:9px}
+  #hatch-icon{width:38px;height:38px}
+  #hatch span{display:none}
+  #hatch strong{font-size:17px}
+  .control-copy{gap:3px}
+  .control-copy span:first-child{font-size:18px}
+  .control-copy span:last-child{font-size:13px}
+  .swing-button{height:62px}
+  .bottom-bar{gap:11px}
+  #route-note:not(:empty){font-size:12px;padding:4px 10px}
+}
+@media (max-height:569px) and (orientation:portrait){
+  .intro{display:none}
+  #game{--header:56px}
+  .menu-heading{padding-top:2px}
+  #play{height:48px}
+  .swing-button{height:55px;gap:1px}
+  .swing-button .cut-action{font-size:15px}
+  #hint-sub{display:none}
+  #hint-title{font-size:16px}
+}
+/* In landscape the title and the demo sit side by side. */
+@media (orientation:landscape) and (max-height:600px), (orientation:landscape) and (max-width:850px){
+  #game{--wide:1;--header:60px;--gutter:clamp(12px,2.7vw,23px);--bottom:calc(var(--safe-bottom) + 15px)}
+  .menu{
+    max-width:none;margin:0;right:auto;width:calc((100% - var(--safe-left) - var(--safe-right)) * .45 - var(--gutter));
+    grid-template-rows:auto auto auto auto;align-content:center;column-gap:8px
+  }
+  .menu-heading{padding:0 0 clamp(8px,3.5vh,20px)}
+  h1{font-size:min(7vw,13.6vh,68px)}
+  .intro{font-size:15px;margin-top:10px}
+  .menu-best{grid-row:2;font-size:13px;margin:0 0 9px}
+  #play{grid-row:3;font-size:18px;height:clamp(46px,12.7vh,57px);margin:0 0 14px;padding:8px 14px;border-radius:15px}
+  #daily,#how{grid-row:4;font-size:clamp(12px,2vw,15px);height:44px;gap:5px;border-radius:13px}
+  #daily svg,#how svg{width:17px}
+  #route{top:calc(var(--safe-top) + var(--header)/2);transform:translate(-50%,-50%);gap:3px}
+  #zone{letter-spacing:.65px;font-size:11px}
+  #islands{font-size:12px}
+  #combo{top:auto;bottom:calc(var(--bottom) + 58px);left:calc(var(--safe-left) + var(--gutter));transform:none;font-size:10px}
+  #toast,#hatch{top:calc(var(--safe-top) + var(--header)/2);max-width:44%}
+  #toast{font-size:21px;white-space:normal;transform:translate(-50%,-42%)}
+  #toast.visible,#hatch{transform:translate(-50%,-50%)}
+  #toast small{font-size:10px;letter-spacing:.4px;line-height:1.1;margin-top:2px}
+  #play-ui.feedback #route{visibility:hidden}
+  #hatch{padding:3px 8px;gap:6px;border-radius:12px}
+  #hatch span{display:none}
+  #hatch-icon{width:34px;height:34px}
+  #hatch strong{font-size:16px}#hatch small{font-size:9px}
+  .bottom-bar{flex-direction:row;align-items:center;gap:10px;max-width:none}
+  .control-copy{align-items:flex-start;text-align:left;gap:3px}
+  .control-copy span:first-child{font-size:17px}
+  .control-copy span:last-child{font-size:13px}
+  .swing-button{width:clamp(180px,28vw,245px);height:56px;flex-shrink:0;gap:1px;border-radius:16px}
+  .swing-button .cut-action{font-size:14px}
+  .swing-button #swing-key{font-size:12px}
+  #route-note{left:auto;right:calc(var(--safe-right) + var(--gutter));bottom:calc(var(--bottom) + 62px)}
+  #route-note:not(:empty){font-size:11px;padding:4px 8px}
+}
+@media (orientation:landscape) and (max-height:450px){
+  .intro{display:none}
+  #game{--header:54px;--bottom:calc(var(--safe-bottom) + 11px)}
+  .brand{font-size:22px}
+  .menu-heading{padding-bottom:10px}
+  #hud .score-group strong{font-size:21px}
+  #topbar.in-run #hud{gap:7px}
+  #topbar .wallet{padding:0 10px}
+  .swing-button{height:51px}
+  #route-note{bottom:calc(var(--bottom) + 57px)}
+  #combo{bottom:calc(var(--bottom) + 51px)}
+}
+@media (orientation:landscape) and (max-height:355px){
+  .menu-best{display:none}
+  .menu-heading{padding-bottom:12px}
+  h1{font-size:min(6.9vw,12vh)}
+  #play{height:44px;margin-bottom:12px}
+  #hint-sub{display:none}
+  #route-note:not(:empty){max-width:34%;bottom:calc(var(--bottom) + 53px);font-size:10px}
+}
+@media (orientation:landscape) and (max-width:699px){
+  #topbar.in-run .wallet{font-size:12px;padding-inline:8px}
+  #route,#toast,#hatch{left:calc(46% + (var(--safe-left) - var(--safe-right))/2)}
+  #zone{font-size:10px;letter-spacing:.2px}
+  #toast{font-size:18px;max-width:36%}
+  #toast small{font-size:9px}
+  #daily svg,#how svg{display:none}
+  .control-copy span:last-child{font-size:12px}
+}
+@media (orientation:landscape) and (max-width:520px){
+  #game{--gutter:8px}
+  #topbar.in-run .wallet{display:none}
+  #route,#toast,#hatch{left:50%}
+  #topbar .shop-link{min-width:auto}
+  #zone{font-size:9px}
+  #islands,#hint-sub,.menu-best{display:none}
+  .menu{grid-template-rows:auto auto auto auto;grid-template-columns:1fr}
+  #daily,#how{grid-column:1}
+  #how{grid-row:5;background:transparent;border:0}
+  .swing-button{width:160px}
+}
+@media (max-width:560px), (max-height:610px) {
+  .overlay{padding:calc(var(--safe-top) + 8px) calc(var(--safe-right) + 10px) calc(var(--safe-bottom) + 8px) calc(var(--safe-left) + 10px)}
+  .modal{padding:22px 20px 14px;border-radius:23px}
+  .modal h2{font-size:32px;letter-spacing:-1.5px;margin:10px 0}
+  .modal p{font-size:14px;line-height:1.38;margin:10px 0 14px}
+  .modal .primary{font-size:17px;padding:10px 12px}
+  .modal .secondary{padding:9px 3px}
+  .modal .kicker{font-size:10px}
+  .result-stats{padding:12px 0;margin:12px 0}
+  .result-score{font-size:54px}
+  .setting{margin:8px 0}
+  .shop-row{margin:10px 0 4px;min-height:46px}
+  .how-steps{margin:12px 0}
+  .how-steps li{padding:4px 0 9px 36px;line-height:1.38}
+  .modal.store{padding:14px}
+  .store-top{gap:8px}
+  .store-top h2{font-size:26px;letter-spacing:-1.1px;margin:0}
   .store-top .wallet{padding:0 10px}
-  .shop-tabs{gap:0;justify-content:space-between;margin:8px 0 12px}
+  .shop-tabs{gap:0;justify-content:space-between;margin:5px 0 12px}
   .shop-tabs button{font-size:14px}
   .product-list,.product-list.four{gap:7px}
   .product-list.four{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -105,51 +428,219 @@
   .buy-area{gap:9px;padding-top:12px;margin-top:12px}
   .buy-area strong{font-size:17px}
   .buy-area span,.store .shop-foot{font-size:13px}
-  .buy{font-size:14px;padding:9px 12px}
+  .buy{font-size:14px;padding:9px 12px;min-height:44px}
 }
 @media (max-width:375px){
-  #topbar{padding-inline:10px}.brand{font-size:21px}
-  #topbar .wallet{margin:0 6px}.shop-link,.wallet{padding-inline:9px;font-size:13px}
-  .shop-link svg{display:none}
-  #topbar.in-run #hud{gap:8px}
-  #hud .score-group strong{font-size:21px}
-  .modal.store{padding:13px 11px}.store-top h2{font-size:22px}
-  .product strong{font-size:12px}.buy-area{align-items:stretch;flex-direction:column}
+  .modal,.modal.store{padding:13px 11px}
+  .store-top h2{font-size:22px;letter-spacing:-1px}
+  .product strong{font-size:12px}
+  .buy-area{align-items:stretch;flex-direction:column}
+  .modal h2{font-size:27px}
+  .modal .secondary{font-size:13px}
 }
 @media (max-height:680px){
-  .modal.store{padding-block:14px}.shop-tabs{margin-block:4px 9px}
+  .modal.store{padding-block:10px}.shop-tabs{margin-block:2px 8px}
   .store canvas.try-on{max-height:90px;object-fit:cover;margin-bottom:10px}
-  .product canvas{height:45px}.product{padding-block:2px 6px}
-  .buy-area{margin-top:9px;padding-top:9px}
-  .store .shop-foot{margin-top:8px}
-  #hatch{top:21%;padding:7px 14px;gap:10px}
-  #hatch-icon{width:42px;height:42px}#hatch strong{font-size:18px}
+  .product canvas{height:42px}.product{padding-block:1px 5px}
+  .buy-area{margin-top:8px;padding-top:8px;gap:6px}
+  .store .shop-foot{margin-top:6px}
+  .modal .kicker{display:none}
+  .modal h2{margin:4px 0 6px}
+  .modal .primary{margin:8px 0 10px;min-height:46px}
+  .how-steps li{font-size:13px}
 }
-@media (max-height:480px) and (min-width:560px){
-  .modal.store{width:min(730px,100%);display:grid;grid-template-columns:1fr 1.1fr;column-gap:16px;padding:12px 18px}
-  .store-top,.shop-tabs,.store .shop-foot{grid-column:1/-1}
-  .store-top h2{font-size:24px}
-  .shop-tabs button{min-height:36px;padding:6px 3px}
-  .product-list,.product-list.four{grid-column:2;grid-row:3/5;grid-template-columns:repeat(3,1fr);gap:5px}
-  .product-list.four{grid-template-columns:repeat(2,1fr)}
-  .product canvas{height:39px}.product strong,.product .price{font-size:12px}
-  .buy-area{align-self:start;align-items:stretch;flex-direction:column;padding-top:2px;border:0;gap:5px;margin:0}
-  .buy-area strong{font-size:16px}.buy-area span{font-size:13px}
-  .buy{min-height:36px;padding-block:6px}
-  .store canvas.try-on{margin:0;align-self:center;max-height:72px}
-  #hatch{top:16%;left:52%}#hatch span{display:none}
+@media (max-height:550px) and (min-width:465px){
+  /* Short screens put actions beside the summary. A small viewport can still scroll. */
+  .modal:not(.store){
+    width:min(660px,100%);display:grid;grid-template-columns:1fr 1fr;align-items:center;
+    column-gap:20px;padding:14px 17px;grid-auto-flow:row
+  }
+  .modal h2{font-size:26px;line-height:1.04;margin:0 0 7px}
+  .modal p{font-size:13px;margin:6px 0 9px}
+  .modal .primary{font-size:16px;gap:8px}
+  .modal .secondary{font-size:13px}
+  .modal .setting,.shop-row{margin:4px 0}
+  .modal.pause-view h2,.pause-view p,.pause-view #resume{grid-column:1}
+  .pause-view h2{grid-row:1;align-self:end}
+  .pause-view p{grid-row:2}
+  .pause-view #resume{grid-row:3}
+  .pause-view .setting{grid-column:2}
+  .pause-view .setting:nth-of-type(2){grid-row:1}
+  .pause-view .setting:nth-of-type(3){grid-row:2}
+  .pause-view .shop-row{grid-column:2;grid-row:3}
+  .pause-view #restart,.pause-view #quit{grid-row:4}
+  .result-view h2,.result-view .result-score,.result-view .result-label,.result-view .result-stats{grid-column:1}
+  .result-view h2{grid-row:1}
+  .result-score{grid-row:2;font-size:48px}
+  .result-label{grid-row:3}
+  .result-stats{grid-row:4;margin:6px 0 0;padding:10px 0}
+  .result-view p:not(.saved-note){grid-column:2;grid-row:1/3}
+  .result-view #retry{grid-column:2;grid-row:3}
+  .result-buttons{grid-column:2;grid-row:4;gap:6px;margin:0}
+  .result-view .saved-note{grid-column:1/-1}
+  .help-view .how-steps{grid-column:1;grid-row:1/5;margin:0}
+  .help-view h2,.help-view p,.help-view button{grid-column:2}
+  .help-view h2{grid-row:1}
+  .help-view .how-steps li{font-size:13px;line-height:1.3;padding-bottom:5px}
+  .modal.store{width:min(730px,100%);display:grid;grid-template-columns:1fr 1.15fr;column-gap:14px;padding:8px 14px}
+  .store-top{grid-column:1;grid-row:1}
+  .store-top h2{font-size:21px}
+  .store-top .wallet{min-height:32px;padding:0 8px}
+  .shop-tabs{grid-row:1;grid-column:2;margin:0 0 4px}
+  .shop-tabs button{padding:4px 1px;font-size:13px}
+  .product-list,.product-list.four{grid-column:2;grid-row:2/4;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .product-list.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product canvas{height:38px}.product strong,.product .price{font-size:12px}
+  .buy-area{grid-column:1;grid-row:3;align-self:start;align-items:stretch;flex-direction:column;padding-top:5px;border:0;gap:4px;margin:0}
+  .buy-area strong{font-size:16px}.buy-area span,.store .shop-foot{font-size:12px}
+  .buy{padding-block:6px}
+  .store canvas.try-on{grid-column:1;grid-row:2;margin:0;align-self:center;max-height:68px}
+  .store .shop-foot{grid-column:1/-1;text-align:center}
 }
-
+@media (max-width:520px) and (max-height:550px){
+  .modal:not(.store){padding:10px;column-gap:12px}
+  .modal .secondary{font-size:12px}
+  .result-buttons button:first-child{gap:4px}
+  .modal .primary{font-size:15px}
+  .modal.store{column-gap:9px;padding-inline:8px}
+  .store-top{gap:5px}
+  .store-top h2{font-size:19px}
+}
+@media (max-height:605px) and (orientation:portrait) {
+  .store canvas.try-on{height:58px;margin-bottom:6px}
+  .modal.store .shop-foot{font-size:12px;line-height:1.25}
+  .store .buy-area{margin-top:6px;padding-top:6px}
+  .store .product canvas{height:39px}
+}
+@media (max-height:520px) and (orientation:portrait){
+  .store .buy-area{flex-direction:row;align-items:center}
+  .store .buy{padding:8px;font-size:13px}
+  .store canvas.try-on{height:46px}
+  .store .shop-tabs{margin:0 0 4px}
+  .store .product canvas{height:35px}
+  .modal .how-steps{margin:6px 0}
+  .modal .how-steps li{font-size:13px;line-height:1.28;padding:4px 0 6px 33px}
+  .help-view p{font-size:13px;margin:6px 0}
+}
+/* Give the player, timing cue and primary touch area a clear hierarchy. */
+@media (max-width:850px), (max-height:600px), (orientation:portrait){
+  #topbar.in-run .round-button{width:48px;height:48px}
+  #topbar.in-run .round-button svg{width:24px;height:24px}
+  #topbar.in-run .score-group strong{font-size:28px}
+  #topbar.in-run .eyebrow{font-size:10px}
+  .swing-button{transition:background-color .14s, opacity .14s}
+  .swing-button .cut-action{font-size:20px;font-weight:900;letter-spacing:1px}
+  .cut-action svg{width:25px;height:25px}
+  .swing-button #swing-key{font-size:14px}
+  .control-copy span:first-child{font-size:clamp(21px,5.8vw,26px)}
+  .control-copy span:last-child{font-size:clamp(14px,3.9vw,17px)}
+}
+@media (orientation:portrait){
+  #zone{font-size:14px;letter-spacing:.85px}
+  #islands{font-size:14px}
+  .bottom-bar{max-width:520px;gap:clamp(11px,1.85vh,17px)}
+  .swing-button{height:clamp(68px,10.5vh,94px)}
+  #route-note:not(:empty){font-size:14px;padding:5px 12px}
+  #combo{font-size:13px}
+}
+@media (orientation:portrait) and (max-height:700px){
+  .swing-button{height:68px}
+  .swing-button .cut-action{font-size:18px}
+  .control-copy span:first-child{font-size:20px}
+  #combo{font-size:11px;top:calc(var(--safe-top) + var(--header) + 21px)}
+  #route-note:not(:empty){font-size:13px;padding:4px 10px}
+}
+@media (orientation:portrait) and (max-height:569px){
+  .swing-button{height:62px}
+  #hint-title{font-size:19px}
+  #zone{font-size:12px}
+}
+@media (max-width:375px){
+  #topbar.in-run .score-group strong{font-size:24px}
+  #topbar.in-run .round-button{width:45px;height:45px}
+  #topbar.in-run .eyebrow{font-size:9px}
+}
+@media (orientation:landscape) and (max-height:600px), (orientation:landscape) and (max-width:850px){
+  #topbar.in-run .score-group strong{font-size:24px}
+  .swing-button{width:clamp(200px,31vw,280px);height:60px;gap:2px}
+  .swing-button .cut-action{font-size:16px;gap:7px}
+  .swing-button #swing-key{font-size:13px}
+  .control-copy span:first-child{font-size:19px}
+  .control-copy span:last-child{font-size:14px}
+  #combo{bottom:calc(var(--bottom) + 58px)}
+  #route-note{bottom:calc(var(--bottom) + 65px)}
+  #route-note:not(:empty){font-size:12px}
+}
+@media (orientation:landscape) and (max-height:355px){
+  .swing-button{height:55px;width:186px}
+  .swing-button .cut-action{font-size:15px}
+  #route-note:not(:empty){bottom:calc(var(--bottom) + 60px);font-size:11px}
+}
+@media (orientation:portrait) and (max-height:700px) {
+  #coin-pop:not(:empty){
+    top:-5px;left:auto;right:-5px;transform:none;text-shadow:none;
+    color:#593415;background:#ffdf88;padding:2px 5px;border-radius:10px;font-size:12px
+  }
+}
+@media (orientation:landscape) and (max-height:600px), (orientation:landscape) and (max-width:850px){
+  .control-copy{position:relative;isolation:isolate}
+  .control-copy:before{
+    content:"";position:absolute;inset:-8px -12px;z-index:-1;
+    background:#f5f8e6d9;border-radius:14px;pointer-events:none
+  }
+  #combo:not(:empty){background:#fffbeafa;padding:3px 8px;border-radius:12px;bottom:calc(var(--bottom) + 64px)}
+}
+/* Square embeds need the same horizontal controls as landscape phones. */
+@media (orientation:portrait) and (max-height:455px) {
+  #game{--short:1;--header:48px;--bottom:calc(var(--safe-bottom) + 10px)}
+  .menu-best{display:none}
+  .menu-heading{padding:2px 0}
+  .menu-heading h1{font-size:clamp(20px,7.2vh,31px)}
+  .menu-heading br{display:none}
+  #play{height:44px;margin-bottom:10px}
+  .bottom-bar{flex-direction:row;align-items:center;gap:5px}
+  .control-copy{text-align:left;gap:2px}
+  .swing-button{min-width:48%;flex:none;height:54px;gap:3px;border-radius:16px}
+  .swing-button .cut-action{font-size:14px;gap:4px;letter-spacing:0}
+  .swing-button #swing-key{font-size:12px}
+  .cut-action svg{width:18px;height:18px}
+  #hint-title{font-size:16px}
+  #route,#toast,#hatch{top:calc(var(--safe-top) + var(--header) + 20px);transform:translate(-50%,-50%)}
+  #toast.visible{transform:translate(-50%,-50%)}
+  #toast{font-size:17px}
+  #toast small{font-size:9px;margin-top:1px}
+  #hatch{padding:3px 9px}
+  #hatch-icon{width:30px;height:30px}
+  #hatch strong{font-size:15px}
+  #hatch small{font-size:9px}
+  #play-ui.feedback #route{visibility:hidden}
+}
+@media (orientation:landscape) and (max-height:600px), (orientation:landscape) and (max-width:850px), (max-height:455px) {
+  #combo{display:none}
+  #hint-title::after{content:attr(data-combo);font-size:.82em;color:#a9472f}
+  .control-copy #route-note:empty,.control-copy #route-note:not(:empty)+#hint-sub{display:none}
+  .control-copy #route-note:not(:empty){
+    position:static;margin:0;max-width:none;padding:0;background:none;text-align:left;
+    font-size:clamp(11px,2.3vw,14px);line-height:1.15;color:#32564a
+  }
+}
+@media (orientation:landscape) and (max-width:455px) {
+  #hud .score-group:last-child,#hud .hud-divider{display:none}
+  #route,#toast,#hatch{left:43%;max-width:51%}
+  #toast{font-size:16px}
+  #hatch small{font-size:8px}
+  #hatch strong{font-size:14px}
+  .swing-button{width:49%}
+  .swing-button .cut-action{letter-spacing:0;gap:4px;font-size:14px}
+  #hint-title{font-size:16px}
+}
 
 </style>
-  
-  
-  
 </head>
 <body>
   <main id="game" aria-label="Swingline rope swing game">
     <canvas id="world" aria-label="Floating islands. Swinging is automatic. Tap or press Space to cut the rope."></canvas>
-    <div id="loading"><span class="mini-mark">s/</span><p>Finding your next island…</p></div>
+    <div id="loading" role="status"><span class="mini-mark">s/</span><p>Loading Swingline…</p></div>
     <header id="topbar" hidden>
       <button id="shop" class="shop-link" aria-label="Open shop">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l1.4 11.1a2 2 0 0 1-2 2.2H5.6a2 2 0 0 1-2-2.2L5 8Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg>
@@ -162,22 +653,24 @@
     </header>
     <section id="menu" class="menu" hidden aria-labelledby="game-title">
       <div class="menu-content">
+        <div class="menu-heading">
         <div class="kicker"><span class="small-star">✦</span> A LITTLE LEAP OF FAITH</div>
-        <h1 id="game-title">Just one<br>more <em>swing.</em></h1>
-        <p class="intro">One rope. One perfect moment.<br>How far can you fly?</p>
+        <h1 id="game-title">Just one <br>more <em>swing.</em></h1>
+        <p class="intro">One rope. One perfect moment.<span><br>How far can you fly?</span></p>
+        </div>
         <button id="play" class="primary">Let’s swing <span class="play-glyph">▶</span></button>
-        <button id="daily" class="daily-button"><span class="daily-icon">☀</span> Today’s route <span class="small-label">DAILY</span></button>
-        <div class="menu-best"><span class="trophy">♜</span> Personal best <strong id="menu-best">0</strong></div>
+        <button id="daily" class="daily-button"><svg class="daily-icon" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" fill="#ffd579"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20m0-16-1.5 1.5m-13 13L4 20"/></svg> Today’s route <span class="small-label">DAILY</span></button>
+        <div class="menu-best"><svg class="trophy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h12v5c0 5-3 7-6 7s-6-2-6-7Z" fill="#ffe195"/><path d="M6 5H2c0 4 1 6 5 6M18 5h4c0 4-1 6-5 6m-5 4v6m-4 0h8"/></svg> Personal best <strong id="menu-best">0</strong></div>
       </div>
       <div class="scene-caption"><span class="caption-line"></span> BIG SKY. TINY COURIER.</div>
-      <footer class="menu-footer"><span>AUTO SWING <b>·</b> TAP TO CUT</span><button id="how">How to play</button></footer>
+      <footer class="menu-footer"><span>AUTO SWING <b>·</b> TAP TO CUT</span><button id="how"><svg class="help-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.3c-1 .8-2 1-2 2.7m0 2.8v.2"/></svg>How to play</button></footer>
     </section>
     <div id="play-ui" hidden>
       <div id="route"><span id="zone">THE GREENWAY</span><span id="islands">0 islands crossed</span></div>
       <div id="hatch" hidden role="status"><canvas id="hatch-icon" width="112" height="112" aria-hidden="true"></canvas><div><small id="hatch-kicker"></small><strong id="hatch-name"></strong><span>New companion equipped</span></div></div>
       <div id="toast" role="status" aria-live="polite"></div>
       <div id="combo"></div>
-      <div class="bottom-bar"><div class="control-copy"><span id="hint-title">Swing 1 of 2</span><span id="hint-sub">The rope reels in automatically.</span></div><button id="swing" class="swing-button" aria-label="Cut the rope"><span id="swing-label">CUT THE ROPE</span><span id="swing-key">SPACE / TAP</span></button></div>
+      <div class="bottom-bar"><div class="control-copy"><span id="hint-title">Swing 1 of 2</span><span id="hint-sub">The rope reels in automatically.</span></div><button id="swing" class="swing-button" aria-label="Cut the rope"><span class="cut-action"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3"/></svg><span id="swing-label">CUT THE ROPE</span></span><span id="swing-key"><span class="desktop-key">SPACE / TAP</span><span class="touch-key">Tap anywhere</span></span></button></div>
       <div id="route-note"></div>
     </div>
     <section id="overlay" class="overlay" hidden>
@@ -301,7 +794,7 @@
 
 </script>
 <script>
-/* Swingline — original procedural art and audio. No runtime dependencies. */
+/* Swingline — original procedural art and audio. */
 (() => {
   'use strict';
   const C = window.SwingCore, $ = id => document.getElementById(id);
@@ -337,8 +830,18 @@
   };
   const categories = { skin: 'Outfits', trail: 'Trails', buddy: 'Easter eggs' };
   const defaults = () => ({ version: 3, best: 0, total: 0, dailyBest: 0, dailyKey: '', skin: 0, trail: 0, buddy: 0, highLevel: 0, coins: 0, perfectBank: 0, owned: [], effects: true, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches });
-  let saved = defaults(), cloudReady = false, saveChain = Promise.resolve(), saveFailed = false;
+  let saved = defaults(), cloudReady = false, saveFailed = false;
+  let pendingSave = null, writing = false, syncedBest = 0, reportedBest = 0, reporting = false;
+  let loadTimer = 0, expireLoad = null, loaded = false;
+  const playingNotes = new Set();
   let W = 0, H = 0, dpr = 1, scale = 1, ground = 0, viewW = 600, camera = -170;
+  let compact = false, wide = false, portrait = null, resizeFrame = 0, bufferTimer = 0;
+  let safeLeft = 0, safeWidth = 0, sceneTop = 0, sceneBottom = 0;
+  let cameraMove = null, groundMove = null, attachedAt = 0, priorRope = null, upcoming = null;
+  let restingSlot = 0, rightLimit = 0, accentAngle = 0, previousLayout = '';
+  let skyTransition = null, queuedSave = 0;
+  let stillSky = null, mist = null, gradientsFor = null;
+  let densityLimit = 2, sampleTime = 0, sampleFrames = 0;
   let mode = 'loading', paused = false, hostPaused = false;
   let nextCoin = 0, snapped = false, cutAt = null;
   let runType = 'endless', rng = C.random(1), score = 0, count = 0, perfects = 0, closeCalls = 0, combo = 0;
@@ -359,6 +862,7 @@
     $('wallet').setAttribute('aria-label', saved.coins + ' coins');
     $('shop').hidden = mode !== 'menu';
     $('topbar').classList.toggle('in-run', mode !== 'menu');
+    $('home-brand').disabled = mode === 'menu';
   }
   function earn(amount) {
     saved.coins += amount; runCoins += amount;
@@ -381,23 +885,64 @@
     for (const key of ['effects', 'reduced']) if (typeof data[key] === 'boolean') n[key] = data[key];
     return n;
   }
+  function armLoadTimer() {
+    if (expireLoad && !hostPaused) loadTimer = setTimeout(expireLoad, 3500);
+  }
   async function load() {
-    let timeout;
     try {
-      const raw = inYT ? await Promise.race([sdk.game.loadData(), new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('Save load timed out')), 8000); })]) : localStorage.getItem('swingline-v1');
-      saved = sanitize(raw ? JSON.parse(raw) : null);
+      const raw = inYT ? await Promise.race([sdk.game.loadData(), new Promise((_, reject) => {
+        expireLoad = () => reject(new Error('Cloud save unavailable'));
+        armLoadTimer();
+      })]) : localStorage.getItem('swingline-v1');
+      const data = raw == null || raw === '' ? {} : JSON.parse(raw);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid save');
+      saved = sanitize(data);
       cloudReady = true;
-    } catch { saveFailed = true; cloudReady = !inYT; }
-    finally { clearTimeout(timeout); }
-    updateSoundButton();
+    } catch {
+      // Allow a session without saving. Never overwrite an unreadable cloud save.
+      saveFailed = true; cloudReady = !inYT;
+    } finally { clearTimeout(loadTimer); expireLoad = null; }
+    loaded = true;
+    finishLoading();
+  }
+  async function reportBest() {
+    if (!inYT || hostPaused || writing || reporting || syncedBest <= reportedBest) return;
+    const value = syncedBest;
+    reporting = true;
+    try {
+      await sdk.engagement.sendScore({value});
+      reportedBest = value;
+    } catch { /* Retry on the next successful save. */ }
+    finally { reporting = false; }
+    if (syncedBest > value) reportBest();
+  }
+  // Serialize writes. Keep only the most recent snapshot if the network is slow.
+  async function flushCloud() {
+    if (!inYT || hostPaused || writing) return;
+    writing = true;
+    while (pendingSave && !hostPaused) {
+      const snapshot = pendingSave;
+      pendingSave = null;
+      try {
+        await sdk.game.saveData(snapshot.json);
+        syncedBest = snapshot.best;
+        saveFailed = false;
+      } catch { saveFailed = true; }
+    }
+    writing = false;
+    reportBest();
   }
   function persist() {
-    if (!cloudReady) return;
+    if (queuedSave) { clearTimeout(queuedSave); queuedSave = 0; }
+    if (!cloudReady || hostPaused) return;
     const json = JSON.stringify(saved);
-    if (inYT) saveChain = saveChain.catch(() => {}).then(() => sdk.game.saveData(json)).then(() => { saveFailed = false; }).catch(() => { saveFailed = true; });
+    if (inYT) { pendingSave = {json, best:saved.best}; flushCloud(); }
     else { try { localStorage.setItem('swingline-v1', json); saveFailed = false; } catch { saveFailed = true; } }
   }
-  function sendBest() { if (inYT && cloudReady) Promise.resolve(sdk.engagement.sendScore({ value: saved.best })).catch(() => {}); }
+  // Keep storage and host calls off the frame where the courier touches down.
+  function saveAfterFrame() {
+    if (!queuedSave) queuedSave = setTimeout(() => { queuedSave = 0; persist(); }, 0);
+  }
   function audioInit() {
     if (!audio) {
       try { audio = new (window.AudioContext || window.webkitAudioContext)(); master = audio.createGain(); master.connect(audio.destination); } catch { return; }
@@ -408,7 +953,12 @@
     if (!audio) return;
     const enabled = saved.effects && systemAudio && !paused && !hostPaused;
     master.gain.value = enabled ? .13 : 0;
-    if (enabled) audio.resume().catch(() => {}); else audio.suspend().catch(() => {});
+    if (enabled) audio.resume().catch(() => {});
+    else {
+      for (const osc of playingNotes) { osc.stop(); osc.disconnect(); }
+      playingNotes.clear();
+      audio.suspend().catch(() => {});
+    }
   }
   function note(freq, duration = .12, type = 'sine', delay = 0, volume = 1) {
     if (!audio || !saved.effects || !systemAudio || paused || hostPaused) return;
@@ -416,7 +966,8 @@
     oscillator.type = type; oscillator.frequency.setValueAtTime(freq, t);
     gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(volume, t + .012); gain.gain.exponentialRampToValueAtTime(.001, t + duration);
     oscillator.connect(gain); gain.connect(master); oscillator.start(t); oscillator.stop(t + duration + .02);
-    oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+    playingNotes.add(oscillator);
+    oscillator.onended = () => { playingNotes.delete(oscillator); oscillator.disconnect(); gain.disconnect(); };
   }
   function sound(kind) {
     if (kind === 'land') { note(523, .13); note(784, .17, 'sine', .07, .7); }
@@ -432,20 +983,165 @@
     $('sound').setAttribute('aria-pressed', String(saved.effects));
     $('sound').hidden = inYT;
   }
-  function resize() {
-    W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    scale = Math.min(W / (mode === 'menu' ? 590 : 666), H / 570, 1.6);
-    viewW = W / scale;
-    ground = H * (W < 700 && H > 560 ? .62 : .64);
-    if (mode === 'menu') camera = -viewW * (W < 700 ? .52 : .62);
-    else if (rope) camera = rope.ax - framing();
-    if (!hostPaused) render();
+  // All layout reads are confined to viewport / screen changes. The canvas fills
+  // the dynamic viewport, while gameplay stays inside the phone's safe area.
+  function resize(force = false) {
+    const game = $('game'), style = getComputedStyle(game);
+    const w = game.clientWidth, h = game.clientHeight;
+    if (!w || !h) return;
+    const layout = [w,h,style.paddingTop,style.paddingBottom,style.paddingLeft,style.paddingRight,devicePixelRatio].join('/');
+    if (!force && layout === previousLayout) return;
+    previousLayout = layout;
+    const turned = portrait !== null && portrait !== (w <= h);
+    const oldWidth = safeWidth, oldLeft = safeLeft, oldScale = scale;
+    portrait = w <= h;
+    W = w; H = h;
+    compact = style.getPropertyValue('--compact').trim() === '1';
+    wide = style.getPropertyValue('--wide').trim() === '1';
+    safeLeft = parseFloat(style.paddingLeft);
+    safeWidth = W - safeLeft - parseFloat(style.paddingRight);
+    const top = parseFloat(style.paddingTop), bottom = H - parseFloat(style.paddingBottom);
+    const short = style.getPropertyValue('--short').trim() === '1';
+    sceneTop = top; sceneBottom = bottom;
+    // Share the instruction row on short screens to keep the landing clear.
+    const note = $('route-note'), hint = $('hint-sub');
+    if (wide || short) {
+      if (note.parentNode !== hint.parentNode) hint.before(note);
+    } else if (note.parentNode !== $('play-ui')) $('play-ui').append(note);
+    if (compact && mode === 'menu') {
+      sceneTop = wide ? $('topbar').getBoundingClientRect().bottom + 6 :
+        document.querySelector('.menu-heading').getBoundingClientRect().bottom + 5;
+      sceneBottom = wide ? bottom - 8 : document.querySelector(short ? '#play' : '.menu-best').getBoundingClientRect().top - 10;
+    } else if (compact && rope) {
+      const bar = document.querySelector('.bottom-bar').getBoundingClientRect();
+      const routeBottom = $('route').getBoundingClientRect().bottom;
+      const feedbackY = routeBottom + (H > 700 ? 32 : 20);
+      sceneTop = wide || short ? $('topbar').getBoundingClientRect().bottom + (short ? 43 : 0) : feedbackY + (H > 700 ? 66 : 48);
+      sceneBottom = bar.top - (wide || short ? 2 : 34);
+      game.style.setProperty('--feedback-y', feedbackY + 'px');
+      game.style.setProperty('--note-y', H - bar.top + 10 + 'px');
+    }
+    // During browser-bar animations, stretch the existing buffer and update its
+    // resolution once when the viewport settles. A reset and paint must be atomic.
+    clearTimeout(bufferTimer);
+    if (force || turned || !oldWidth) sizeBuffer();
+    else bufferTimer = setTimeout(() => {
+      if (hostPaused) { previousLayout = ''; return; }
+      sizeBuffer(); render();
+    },120);
+    gradientsFor = null;
+    if (mode === 'menu' && compact) {
+      const available = wide ? safeWidth * .53 : safeWidth;
+      scale = Math.max(.1, Math.min(available / 514, (sceneBottom - sceneTop) / 450, 1.38));
+      viewW = W / scale;
+      ground = (sceneTop + sceneBottom) * .5 + 90 * scale;
+      camera = 135 - (safeLeft + safeWidth * (wide ? .729 : .5)) / scale;
+    } else if (mode === 'menu' || !rope) {
+      scale = Math.min(safeWidth / 855, H / 570, 1.6);
+      ground = H * .64; viewW = W / scale; camera = -viewW * .59;
+    } else {
+      // Reserve the entire backswing, the courier's outfit and companion, and
+      // the farthest drifting island in one fixed lens. Sprites scale separately.
+      scale = Math.max(.1, Math.min(safeWidth/752,
+        (sceneBottom-sceneTop)/(compact ? 448 : 545), 1.72));
+      viewW = W/scale;
+      planView(true);
+      if (force || turned || !oldWidth) {
+        camera = swingCamera(body.x);
+        cameraMove = null;
+        if (state==='flying') beginFlightPan();
+      } else {
+        // Preserve the player's place if the browser bars expand or collapse.
+        const position = ((body.x-camera)*oldScale-oldLeft)/oldWidth;
+        camera = Math.max(rightLimit,body.x-(safeLeft+safeWidth*position)/scale);
+        if (state === 'swinging') cameraMove = {from:camera,start:worldTime,duration:.28};
+        else if (cameraMove) beginFlightPan();
+      }
+    }
+    if (!inYT && turned && mode === 'play' && (compact || matchMedia('(pointer:coarse)').matches)) pauseGame();
+    if (!hostPaused && (force || turned || !raf)) render();
   }
-  // Leave room for the backswing and the next island on narrow screens.
-  function framing() { return Math.max(239, viewW*.31); }
+  function sizeBuffer() {
+    const budget = compact ? 1400000 : 3400000;
+    dpr = Math.min(devicePixelRatio || 1, compact ? densityLimit : 2, Math.sqrt(budget / (W*H)));
+    const cw = Math.round(W*dpr), ch = Math.round(H*dpr);
+    if (canvas.width !== cw) canvas.width = cw;
+    if (canvas.height !== ch) canvas.height = ch;
+    gradientsFor = null;
+  }
+  // On sustained slow frames, reduce only canvas resolution. Avoid changing
+  // simulation timing, the CSS hit areas, or the browser's text resolution.
+  function checkFrameRate(dt) {
+    if (!compact || dpr <= 1.25 || !dt) return;
+    sampleTime += dt; sampleFrames++;
+    if (sampleTime < 1.5) return;
+    // Apply at the next screen change. Reallocating a live canvas can stutter.
+    if (sampleFrames < 42 * sampleTime) densityLimit = Math.max(1.25, densityLimit * .8);
+    sampleTime = sampleFrames = 0;
+  }
+  function requestResize() {
+    if (hostPaused || resizeFrame) return;
+    resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; resize(); });
+  }
+  function ease(t) {
+    t = C.clamp(t,0,1);
+    return t*t*(3-2*t);
+  }
+  function groundAt(top) {
+    if (!compact) return H*.64;
+    // Cover the highest winch and the lowest possible next island, including
+    // the rock below it. The world stays vertically still whenever space allows.
+    const upper = sceneTop + (410 - top + 278)*scale;
+    const lower = sceneBottom + (410 - top - 169)*scale;
+    return C.clamp((sceneTop+sceneBottom)*.5 + 85*scale,upper,Math.max(upper,lower));
+  }
+  function planView(immediate = false) {
+    const span = safeWidth/scale;
+    const edge = target.baseX + target.amplitude + Math.max(target.width*.6 + 8,target.width*.32 + 22);
+    rightLimit = edge + 16 - (safeLeft+safeWidth)/scale;
+    restingSlot = Math.max(302,span*(wide ? .37 : .35));
+    const end = groundAt(current.y);
+    if (immediate) { ground = end; groundMove = null; }
+    else if (!groundMove) groundMove = {from:ground,to:end,start:worldTime,duration:.42};
+  }
+  function swingCamera(x) {
+    // Track a little of the forward arc. Never pull the destination offscreen
+    // on the return pass, even when a companion is following the courier.
+    const dx = Math.max(0,x-rope.ax);
+    const ahead = dx < 60 ? dx*dx/120 : dx-30;
+    return Math.max(rightLimit,rope.ax - safeLeft/scale - restingSlot + ahead*.42);
+  }
+  function beginFlightPan() {
+    // A near-apex cut can still land with a small negative horizontal speed.
+    const hit = !snapped && C.landingX({...body,vx:Math.abs(body.vx)},target.y);
+    if (!hit) { cameraMove = null; return; }
+    const endX = Math.min(body.x+hit.time*body.vx, target.baseX+target.amplitude+target.width/2);
+    const to = Math.max(camera,endX-safeLeft/scale-restingSlot);
+    const speed = .42*C.clamp((body.x-rope.ax)/60,0,1)*Math.max(0,body.vx);
+    // Finish at touchdown, so the very first frame of the next swing has room
+    // for its island. Match the outgoing velocity and ease to rest on arrival.
+    cameraMove = {from:camera,to,start:worldTime,duration:hit.time,
+      tangent:Math.min(speed*hit.time,2*(to-camera))};
+    groundMove = {from:ground,to:groundAt(target.y),start:worldTime,duration:hit.time};
+  }
+  function followFlight(time,x) {
+    if (groundMove) {
+      const t = (time-groundMove.start)/groundMove.duration;
+      ground = groundMove.from + (groundMove.to-groundMove.from)*ease(t);
+      if (t>=1) groundMove = null;
+    }
+    const goal = state==='swinging' ? swingCamera(x) : (cameraMove?.to ?? camera);
+    if (cameraMove) {
+      const t = C.clamp((time-cameraMove.start)/cameraMove.duration,0,1);
+      camera = cameraMove.from + (goal-cameraMove.from)*ease(t) + (cameraMove.tangent||0)*t*(1-t)*(1-t);
+      if (t>=1) cameraMove = null;
+    } else camera = goal;
+    camera = Math.max(camera,rightLimit);
+  }
   function dayKey() { return new Date().toISOString().slice(0, 10); }
   function setupWorld() {
+    cameraMove = groundMove = priorRope = skyTransition = upcoming = null;
+    accentAngle = attachedAt = 0;
     current = { id: 0, baseX: 0, y: 410, width: 150, amplitude: 0, speed: 1, phase: 0, seed: .31, visited: true };
     body = { x: 0, y: 395, vx: 0, vy: 0 };
     platforms = [current]; worldTime = 0;
@@ -453,9 +1149,10 @@
     makeNext();
   }
   function makeNext() {
-    target = C.generateTarget(body.x, body.y, count, rng, worldTime);
+    target = upcoming?.island ?? C.generateTarget(body.x, body.y, count, rng, worldTime);
+    upcoming = null;
     platforms.push(target);
-    if (platforms.length > 4) platforms.shift();
+    while (platforms.length > 4 && (platforms[0].baseX + 180 < camera || platforms.length > 32)) platforms.shift();
     gems = [];
     if (target.id === nextCoin) {
       gems.push({ ...target.pickup, got:false });
@@ -471,19 +1168,20 @@
     $('overlay').hidden = true; $('menu').hidden = false; $('play-ui').hidden = true; $('hud').hidden = true; $('pause').hidden = true;
     $('menu-best').textContent = saved.best; wallet(); clearRewards();
     count = 0; rng = C.random(21); setupWorld(); particles = []; trail = []; rings = [];
-    introTime = 0; resize();
+    introTime = 0; resize(true);
     audioState(); startLoop();
   }
   function startGame(type = 'endless') {
     if (hostPaused) return;
     closeModal();
+    stopLoop();
     runType = type; rng = C.random(type === 'daily' ? C.hash('swingline-' + dayKey()) : (Math.random() * 4294967296) >>> 0);
     score = count = perfects = closeCalls = combo = runCoins = 0; worldTime = 0; particles = []; trail = []; rings = []; toastTime = shake = 0; deathReason = '';
     mode = 'play'; paused = false; runBestAtStart = saved.best;
     $('overlay').hidden = true; $('menu').hidden = true; $('play-ui').hidden = false; $('hud').hidden = false; $('pause').hidden = false;
     $('toast').classList.remove('visible'); $('combo').textContent = ''; setupWorld();
-    resize();
-    clearRewards(); wallet(); updateHUD(); updateControls(); audioInit(); startLoop();
+    clearRewards(); wallet(); updateHUD(); updateControls();
+    resize(true); audioInit(); startLoop();
     $('sr-status').textContent = 'The rope swings automatically. Tap or press Space to cut before the second swing ends.';
   }
   function updateHUD() {
@@ -492,6 +1190,7 @@
     $('zone').textContent = (runType === 'daily' ? 'DAILY · ' : '') + 'LEVEL ' + count + '  /  ' + palettes[zone].name;
     $('islands').textContent = count + (count === 1 ? ' island crossed' : ' islands crossed');
     $('combo').textContent = combo >= 2 ? combo + ' PERFECT STREAK' : '';
+    $('hint-title').setAttribute('data-combo', combo >= 2 ? ' ×' + combo : '');
     const secret = eggAt(target.id);
     $('route-note').textContent = secret ? 'Land on island ' + target.id + ' to hatch the egg.' :
       gems.length && !gems[0].got ? 'Rare coin in reach.' : target.amplitude ? 'Drifting island' : '';
@@ -502,10 +1201,10 @@
     $('swing').classList.toggle('flying', flying);
     $('swing').setAttribute('aria-disabled', String(flying));
     $('swing-label').textContent = flying ? (snapped ? 'ROPE SNAPPED' : 'IN FLIGHT') : 'CUT THE ROPE';
-    $('swing-key').textContent = flying ? ' ' : 'SPACE / TAP';
+    $('swing').setAttribute('aria-label', flying ? $('swing-label').textContent : 'Cut the rope');
     $('hint-title').textContent = flying ? (snapped ? 'Out of time.' : 'Rope cut.') : lastPass ? 'Last swing!' : 'Swing 1 of 2';
     $('hint-sub').textContent = flying ? (snapped ? 'Cut before the second swing ends.' : 'Momentum takes it from here.') :
-      lastPass ? 'Cut before the rope snaps.' : 'The rope reels in automatically.';
+      lastPass ? 'Cut before the rope snaps.' : 'Cut as you swing toward the island.';
     if (!flying && lastPass) $('sr-status').textContent = 'Last swing. Cut before the rope snaps.';
   }
   function cutRope(expired = false) {
@@ -518,6 +1217,7 @@
       deathReason = 'The rope snapped. Cut during one of the two forward swings.';
       body.vx = 0; body.vy = 0;
     }
+    beginFlightPan();
     if (!saved.reduced) burst(body.x,body.y-12,'#fff8d4',5);
     sound('release'); updateControls();
   }
@@ -526,6 +1226,7 @@
     const text = document.createElement('span'); text.textContent = title; $('toast').append(text);
     if (subtitle) { const small = document.createElement('small'); small.textContent = subtitle; $('toast').append(small); }
     $('toast').classList.add('visible'); toastTime = 1.12;
+    $('play-ui').classList.add('feedback');
   }
   function burst(x, y, color, amount = 14) {
     if (saved.reduced) amount = Math.min(amount, 5);
@@ -535,6 +1236,9 @@
     }
   }
   function land(hit) {
+    priorRope = rope;
+    attachedAt = worldTime;
+    if (!cameraMove) cameraMove = {from:camera,start:worldTime,duration:.48};
     body.x = hit.x; body.y = target.y - C.RADIUS; body.vx = body.vy = 0; current = target; current.visited = true;
     current.baseX = hit.cx; current.amplitude = 0;
     count++; saved.total++;
@@ -553,7 +1257,8 @@
     score += bonus; if (score > saved.best) saved.best = score;
     if (runType === 'daily') { if (saved.dailyKey !== dayKey()) { saved.dailyKey = dayKey(); saved.dailyBest = 0; } saved.dailyBest = Math.max(saved.dailyBest, score); }
     rings.push({ x: body.x, y: current.y, life: .45 });
-    trail = []; makeNext(); updateHUD(); updateControls(); persist(); sendBest();
+    if (count%8 === 0) skyTransition = {from:palettes[Math.floor((count-1)/8)%3],start:worldTime};
+    makeNext(); planView(); updateHUD(); updateControls(); saveAfterFrame();
     if (count % 5 === 0 && count <= 50) toast('Level ' + count, count === 5 ? 'WATCH THE HEIGHTS AND GAPS' : 'TIGHTER LANDINGS AHEAD');
     else if (count % 8 === 0) toast('A new horizon.', palettes[Math.floor(count / 8) % 3].name);
     else if (saved.total === 10 || saved.total === 35) toast('New courier color!', 'CHOOSE YOUR LOOK IN THE SHOP');
@@ -562,7 +1267,7 @@
   function endRun() {
     if (mode !== 'play') return;
     mode = 'over'; sound('fall');
-    saved.best = Math.max(saved.best, score); persist(); sendBest();
+    saved.best = Math.max(saved.best, score); persist();
     showResults();
   }
   function openShop(origin) {
@@ -686,7 +1391,8 @@
   }
   function openModal(html) {
     if ($('overlay').hidden) modalFocus = document.activeElement;
-    $('modal').classList.toggle('store', Boolean(shopTab));
+    stopLoop();
+    $('modal').className = 'modal ' + (shopTab ? 'store' : mode === 'over' ? 'result-view' : paused ? 'pause-view' : 'help-view');
     $('modal').innerHTML = html; $('overlay').hidden = false;
     $('modal').scrollTop = 0;
     if(!shopTab) $('modal').querySelector('h2')?.setAttribute('id','modal-title');
@@ -697,10 +1403,12 @@
   function closeModal() {
     shopTab = ''; $('overlay').hidden = true; $('menu').inert = false; $('play-ui').inert = false; $('topbar').inert = false;
     if (modalFocus?.isConnected) modalFocus.focus({ preventScroll: true });
+    modalFocus = null;
+    if (mode === 'menu') startLoop();
   }
   function pauseGame() {
     if (mode !== 'play' || paused || hostPaused) return;
-    paused = true; cancelAnimationFrame(raf); raf = 0; persist(); audioState();
+    paused = true; persist(); audioState();
     showPause();
   }
   function showPause() {
@@ -713,18 +1421,39 @@
   function resumeGame() {
     if (hostPaused || !paused) return;
     closeModal(); paused = false;
-    updateControls(); audioState(); startLoop();
+    updateControls(); planView(); audioState(); startLoop();
   }
   function howToPlay() {
     openModal(`<div class="kicker">TWO SWINGS. ONE CUT.</div><h2>Catch the rhythm.</h2>
       <ol class="how-steps"><li><strong>Watch the swing.</strong>The courier swings automatically. The rope shortens as you go.</li>
-      <li><strong>Cut with one tap.</strong>Tap the screen or press Space on the forward arc. You get two passes before the rope snaps.</li>
+      <li><strong>Cut with one tap.</strong>Tap the sky or press Space as you swing forward. You get two passes before the rope snaps.</li>
       <li><strong>Stick the landing.</strong>Land on the grass to catch the next rope. The gold stripe marks the perfect zone.</li></ol>
       <p>Catch rare coins in the air. Every third perfect landing earns an extra coin, even across runs. Hatch eggs at levels 2, 10 and 50 in one run.</p>
       <button class="primary" id="got-it">Let's swing</button><button class="secondary" id="close-help">Back</button>`);
     $('got-it').onclick = () => { closeModal(); startGame(); }; $('close-help').onclick = closeModal;
   }
 
+  function advanceFlight(b, time, dt) {
+    const previous = { x:b.x, y:b.y };
+    b.x += b.vx*dt;
+    b.y += b.vy*dt+C.G*dt*dt/2;
+    b.vy += C.G*dt;
+    return C.collide(previous,b,target,time-dt,time);
+  }
+  // After a cut, flight is ballistic. Use the exact same ticks as the live
+  // landing to bring the following island into view before the rope catches.
+  function previewLanding() {
+    const probe = {...body};
+    let time = worldTime;
+    for (let i=0; i<4/C.STEP; i++,time+=C.STEP) {
+      const hit = advanceFlight(probe,time,C.STEP);
+      if (hit) {
+        upcoming = {time, island:C.generateTarget(hit.x,target.y-C.RADIUS,count+1,rng,time)};
+        return;
+      }
+      if (probe.vy>0 && probe.y+C.RADIUS>target.y) return;
+    }
+  }
   function step(dt) {
     worldTime += dt;
     if (state === 'swinging') {
@@ -733,68 +1462,119 @@
       if (rope.expired) cutRope(true);
       else if (rope.pass !== pass) updateControls();
     } else if (state === 'flying') {
-      const prev = { ...body }; body.x += body.vx * dt; body.y += body.vy * dt + C.G * dt * dt / 2; body.vy += C.G * dt; airTime += dt;
-      const hit = !snapped && C.collide(prev, body, target, worldTime - dt, worldTime);
-      if (hit) { land(hit); return; }
-      if (!snapped && prev.y + C.RADIUS <= target.y && body.y + C.RADIUS > target.y && body.vy > 0) {
+      if (!airTime && !snapped) previewLanding();
+      const previousY = body.y;
+      const hit = advanceFlight(body,worldTime,dt);
+      airTime += dt;
+      if (!snapped && hit) { land(hit); return; }
+      if (!snapped && previousY + C.RADIUS <= target.y && body.y + C.RADIUS > target.y && body.vy > 0) {
         const miss = Math.abs(body.x - C.platformX(target, worldTime)) - target.width / 2;
         if (miss > -2 && miss < 26) { toast('So close!', 'JUST OFF THE EDGE'); deathReason = 'Just missed the edge. You had the right idea.'; if (!saved.reduced) shake = 2; }
       }
-      for (const gem of gems) if (!snapped && !gem.got && Math.hypot(body.x - gem.x, body.y - gem.y) < 22) { gem.got = true; score += 3; earn(1); sound('gem'); burst(gem.x, gem.y, '#ffe09a', 10); saved.best = Math.max(saved.best, score); updateHUD(); persist(); }
+      for (const gem of gems) if (!snapped && !gem.got && Math.hypot(body.x - gem.x, body.y - gem.y) < 22) { gem.got = true; score += 3; earn(1); sound('gem'); burst(gem.x, gem.y, '#ffe09a', 10); saved.best = Math.max(saved.best, score); updateHUD(); saveAfterFrame(); }
       if (body.y > Math.max(current.y, target.y) + 290 || airTime > 4) endRun();
     }
   }
   function tickEffects(dt) {
     visualTime += dt;
     if (coinTime > 0 && (coinTime -= dt) <= 0) $('coin-pop').textContent = '';
-    if (hatchTime > 0 && (hatchTime -= dt) <= 0) $('hatch').hidden = true;
-    if (toastTime > 0) { toastTime -= dt; if (toastTime <= 0) $('toast').classList.remove('visible'); }
+    if (hatchTime > 0 && (hatchTime -= dt) <= 0) {
+      $('hatch').hidden = true;
+      if (toastTime <= 0) $('play-ui').classList.remove('feedback');
+    }
+    if (toastTime > 0 && (toastTime -= dt) <= 0) {
+      $('toast').classList.remove('visible');
+      if (hatchTime <= 0) $('play-ui').classList.remove('feedback');
+    }
     shake *= Math.exp(-dt * 15);
     for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 160 * dt; p.life -= dt; }
-    particles = particles.filter(p => p.life > 0);
-    for (const r of rings) r.life -= dt; rings = rings.filter(r => r.life > 0);
+    if (particles.length) particles = particles.filter(p => p.life > 0);
+    for (const r of rings) r.life -= dt;
+    if (rings.length) rings = rings.filter(r => r.life > 0);
     if (mode === 'play' && !saved.reduced && (state === 'swinging' || state === 'flying')) { trail.push({ x: body.x, y: body.y }); if (trail.length > 15) trail.shift(); }
   }
+  function canAnimate() {
+    return !hostPaused && !paused && $('overlay').hidden &&
+      (mode === 'play' || (mode === 'menu' && !saved.reduced));
+  }
   function frame(time) {
-    raf = 0; if (hostPaused || paused) return;
-    const dt = last ? Math.min((time - last) / 1000, .05) : 0; last = time;
+    raf = 0;
+    if (!canAnimate()) return;
+    const dt = last ? Math.max(0, Math.min((time - last) / 1000, .05)) : 0; last = time;
     tickEffects(dt);
     if (mode === 'play') {
+      checkFrameRate(dt);
       accumulator += dt;
       while (accumulator + 1e-10 >= C.STEP && mode === 'play') { step(C.STEP); accumulator -= C.STEP; }
-      let desired = rope.ax - framing();
-      if (state === 'flying' && body.x > rope.ax + 250) desired += Math.min(100, (body.x - rope.ax - 250) * .45);
-      camera += (desired - camera) * (1 - Math.exp(-dt * 5.4));
+      const lead = Math.max(0,accumulator);
+      followFlight(worldTime+lead,body.x+body.vx*lead);
+      const angle = state === 'flying' ? C.clamp(body.vx*.0006,-.4,.4) : -rope.angle*.25;
+      accentAngle += (angle-accentAngle)*(1-Math.exp(-dt*18));
     }
     if (mode === 'menu') introTime += dt;
     render();
-    if (!hostPaused && !paused) raf = requestAnimationFrame(frame);
+    if (canAnimate()) raf = requestAnimationFrame(frame);
   }
-  function startLoop() { if (hostPaused || paused || raf) return; last = 0; accumulator = 0; raf = requestAnimationFrame(frame); }
+  function stopLoop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+  function startLoop() {
+    if (!canAnimate() || raf) return;
+    last = accumulator = sampleTime = sampleFrames = 0;
+    raf = requestAnimationFrame(frame);
+  }
 
   function path(points, fill, stroke, line = 1) {
     ctx.beginPath(); points.forEach((p,i) => i ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1])); ctx.closePath();
     if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = line; ctx.stroke(); }
   }
   function ellipse(x,y,rx,ry,color) { ctx.fillStyle=color; ctx.beginPath(); ctx.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,0,Math.PI*2);ctx.fill(); }
-  function rounded(x,y,w,h,r,color) { ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill(); }
+  function rounded(x,y,w,h,r,color) {
+    ctx.fillStyle=color; ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x,y,w,h,r);
+    else {
+      r = Math.min(w/2,h/2,r);
+      ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+      ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+    }
+    ctx.fill();
+  }
   function line(x1,y1,x2,y2,color,width=2) { ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke(); }
   function cloud(x,y,size,opacity) {
     ctx.globalAlpha = opacity; ellipse(x,y,48*size,9*size,'#fffbed');ellipse(x-13*size,y-7*size,22*size,13*size,'#fffbed');ellipse(x+11*size,y-9*size,17*size,17*size,'#fffbed');ctx.globalAlpha=1;
   }
   function background(pal) {
-    const gradient = ctx.createLinearGradient(0,0,0,H);gradient.addColorStop(0,pal.sky);gradient.addColorStop(1,pal.horizon);ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H);
-    const sunX = W * .78, sunY = H * .22, sunR = Math.min(W,H)*.087;
+    const menu = mode === 'menu';
+    const fogStart = compact ? (wide ? .68 : .615) : .78;
+    if (gradientsFor !== pal) {
+      stillSky = ctx.createLinearGradient(0,0,0,H);
+      stillSky.addColorStop(0,pal.sky); stillSky.addColorStop(compact ? .74 : 1,pal.horizon);
+      mist = ctx.createLinearGradient(0,H*fogStart,0,H);
+      mist.addColorStop(0,pal.horizon+'00');
+      if (compact) mist.addColorStop(.68,'#edf0d6d4');
+      mist.addColorStop(1,compact ? '#eef3e5ef' : pal.horizon+'9c');
+      gradientsFor = pal;
+    }
+    ctx.fillStyle=stillSky;ctx.fillRect(0,0,W,H);
+    const sunX = compact ? safeLeft + safeWidth * (wide && menu ? .89 : .81) : W*.78;
+    const sunY = compact ? sceneTop + (sceneBottom-sceneTop) * (menu ? .22 : .19) : H*.22;
+    const sunR = Math.min(W,H) * (compact ? .096 : .087);
     ellipse(sunX,sunY,sunR*1.5,sunR*1.5,pal.sun+'22');ellipse(sunX,sunY,sunR*1.2,sunR*1.2,pal.sun+'35');ellipse(sunX,sunY,sunR,sunR,pal.sun);
-    for(let i=0;i<6;i++){const drift=saved.reduced?0:visualTime*(i%2?3:1.8);const x=((i*283+117-camera*scale*.08+drift)%(W+220)+W+220)%(W+220)-110;cloud(x,H*(.14+(i%3)*.105),.6+(i%3)*.3,.58);}
+    for(let i=0;i<6;i++){
+      const drift=saved.reduced?0:visualTime*(i%2?3:1.8), span=W+220;
+      const x=((i*(compact ? span*.38 : 283)+117-camera*scale*.08+drift)%span+span)%span-110;
+      const y=compact ? sceneTop + (sceneBottom-sceneTop) * (.11 + (i%4)*.118) : H*(.14+(i%3)*.105);
+      cloud(x,y,.6+(i%3)*.3,.58);
+    }
     for(let layer=0;layer<3;layer++){
-      const base=H*(.66+layer*.105), step=140*scale+60, offset=camera*scale*(.09+layer*.055), pts=[[-step,H]];
+      const base=(compact ? ground + H*(.018+layer*.103) : H*(.66+layer*.105)), step=140*scale+60, offset=camera*scale*(.09+layer*.055), pts=[[-step,H]];
       for(let x=-step;x<=W+step;x+=step/2){let wx=x+offset;let y=base-Math.sin(wx/(210+layer*30)+layer*2)*H*.065-Math.cos(wx/(93+layer*20))*H*.026;pts.push([x,y]);}
       pts.push([W+step,H]);path(pts,[pal.far,pal.mid,pal.near][layer]);
-      if(layer===2){ctx.fillStyle=pal.near;for(let i=0;i<Math.ceil(W/45)+3;i++){let wx=i*55-offset*.4;const x=((wx%(W+140))+W+140)%(W+140)-70,y=H*.86+Math.sin((i*55+offset)/170)*H*.035;tree(x,y,18+(i%4)*10,pal.near);}}
+      if(layer===2){ctx.fillStyle=pal.near;for(let i=0;i<Math.ceil(W/45)+3;i++){let wx=i*55-offset*.4;const x=((wx%(W+140))+W+140)%(W+140)-70,y=(compact ? base : H*.86)+Math.sin((i*55+offset)/170)*H*.035;tree(x,y,18+(i%4)*10,pal.near);}}
     }
-    const mist=ctx.createLinearGradient(0,H*.78,0,H);mist.addColorStop(0,pal.horizon+'00');mist.addColorStop(1,pal.horizon+'9c');ctx.fillStyle=mist;ctx.fillRect(0,H*.78,W,H*.22);
-    if(!saved.reduced){for(let i=0;i<5;i++){let x=((i*179+visualTime*8-camera*.04)%(W+70)+W+70)%(W+70)-35;let y=H*(.34+i*.057)+Math.sin(visualTime*.6+i)*8;ctx.strokeStyle='#4d786c60';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x-5,y);ctx.quadraticCurveTo(x-2,y-4,x,y);ctx.quadraticCurveTo(x+3,y-4,x+6,y);ctx.stroke();}}
+    ctx.fillStyle=mist;ctx.fillRect(0,H*fogStart,W,H*(1-fogStart));
+    if(!saved.reduced){for(let i=0;i<5;i++){let x=((i*179+visualTime*8-camera*.04)%(W+70)+W+70)%(W+70)-35;let y=(compact ? sceneTop+(sceneBottom-sceneTop)*(.29+i*.075) : H*(.34+i*.057))+Math.sin(visualTime*.6+i)*8;ctx.strokeStyle='#4d786c60';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x-5,y);ctx.quadraticCurveTo(x-2,y-4,x,y);ctx.quadraticCurveTo(x+3,y-4,x+6,y);ctx.stroke();}}
   }
   function tree(x,y,h,color) { line(x,y-h*.1,x,y+4,color,2);path([[x,y-h],[x-h*.28,y-h*.35],[x-h*.13,y-h*.35],[x-h*.4,y],[x+h*.4,y],[x+h*.13,y-h*.35],[x+h*.28,y-h*.35]],color); }
   function island(p,pal,time,hero=false) {
@@ -802,7 +1582,10 @@
     if(x+w<camera-100||x-w>camera+viewW+100)return;
     const depth=55+w*.35;
     const waiting = mode==='play' && !p.visited && eggAt(p.id);
-    if(waiting)egg(waiting,x+Math.min(21,w*.24),y-20,1.15);
+    if(waiting){
+      const size=compact?C.clamp(.85/scale,1.15,1.85):1.15;
+      egg(waiting,x+Math.min(21,w*.24),y-17*size,size);
+    }
     ellipse(x+8,y+depth+35,w*.6,8,'#4c796414');
     path([[x-w/2,y],[x+w/2,y],[x+w*.43,y+38],[x+w*.18,y+depth*.8],[x+w*.02,y+depth],[x-w*.28,y+depth*.62],[x-w*.49,y+28]],pal.rock);
     path([[x-w*.05,y+8],[x+w/2,y+3],[x+w*.43,y+38],[x+w*.18,y+depth*.8],[x+w*.02,y+depth]],pal.dark);
@@ -810,17 +1593,27 @@
     path([[x+w*.04,y+23],[x+w*.28,y+43],[x+w*.11,y+60]],'#ffffff19');
     rounded(x-w/2-3,y-5,w+6,12,5,pal.grass);
     line(x-w/2+3,y-5,x+w/2-3,y-5,'#cfdb9b',3);
-    if(!p.visited){const stripe=Math.min(18,w*.18);rounded(x-stripe,y-5,2*stripe,5,2,'#ffe9a4');ellipse(x,y+6,3,2,'#ffe9a4');}
     for(let i=0;i<5;i++){const bx=x-w*.43+i*w*.19;const h=5+((i*11+p.seed*20)%8);line(bx,y-5,bx-2,y-5-h,pal.grass,2);line(bx,y-5,bx+3,y-7-h*.5,pal.grass,1.5);}
     if(p.id%3===0||hero){tree(x-w*.3,y-6,31+12*p.seed,pal.grass);tree(x-w*.35-9,y-5,21,pal.grass);}
-    if(!waiting && (p.id%5===0||p.id===1)){const fx=x+w*.32;line(fx,y-4,fx,y-49,'#5b7960',2.4);path([[fx,y-49],[fx+22,y-45+Math.sin(visualTime*3)*2],[fx+17,y-32],[fx,y-35]],p.visited?'#d9e1ba':'#ef805b');ellipse(fx,y-50,2.6,2.6,'#ffecc1');}
-    if(p.amplitude){line(x-12,y+27,x+12,y+27,'#ffffff66',1.5);line(x-12,y+27,x-7,y+23,'#ffffff66',1.5);line(x+12,y+27,x+7,y+31,'#ffffff66',1.5);}
-    if(p.id>0){ctx.fillStyle='#fffce0b0';ctx.font='bold 10px Trebuchet MS, sans-serif';ctx.textAlign='center';ctx.fillText(String(p.id).padStart(2,'0'),x,y+23);}
+    if(!waiting && (p.id%5===0||p.id===1)){const fx=x+w*.32;line(fx,y-4,fx,y-49,'#5b7960',2.4);path([[fx,y-49],[fx+22,y-45+(saved.reduced?0:Math.sin(visualTime*3)*2)],[fx+17,y-32],[fx,y-35]],p.visited?'#d9e1ba':'#ef805b');ellipse(fx,y-50,2.6,2.6,'#ffecc1');}
+    if(!p.visited){
+      const stripe=Math.min(18,w*.18);
+      if (compact) rounded(x-stripe-1.5,y-8,2*stripe+3,9,3,'#9d692b');
+      rounded(x-stripe,y-(compact?7:5),2*stripe,compact?7:5,2,'#ffdf75');
+      ellipse(x,y+6,3,2,'#ffe9a4');
+    }
+    if(p.amplitude){line(x-12,y+32,x+12,y+32,'#ffffffaa',1.8);line(x-12,y+32,x-7,y+28,'#ffffffaa',1.8);line(x+12,y+32,x+7,y+36,'#ffffffaa',1.8);}
+    if(p.id>0){
+      ctx.fillStyle=compact?'#294d42':'#fffce0b0';
+      const size = compact ? C.clamp(12/scale,11,23) : 11;
+      ctx.font='bold '+size+'px Trebuchet MS, sans-serif';ctx.textAlign='center';
+      ctx.fillText(String(p.id).padStart(2,'0'),x,y+(compact?25:23),w*.68);
+    }
     // Tiny hanging vines and a detached stone make the islands feel weightless.
     ctx.strokeStyle=pal.grass;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-w*.4,y+10);ctx.quadraticCurveTo(x-w*.47,y+40,x-w*.34,y+52);ctx.stroke();ellipse(x-w*.38,y+35,4,2,pal.grass);
     path([[x+w*.26,y+depth+8],[x+w*.33,y+depth+4],[x+w*.36,y+depth+12],[x+w*.29,y+depth+19]],pal.rock);
   }
-  function anchor(r, active) {
+  function anchor(r, active, bobX = body.x, bobY = body.y, retired = false) {
     const x=r.ax,y=r.ay;
     ctx.strokeStyle='#5e7763';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.stroke();
     ellipse(x,y,3,3,'#f5d78e');
@@ -829,12 +1622,13 @@
     ellipse(x,y-23+bob,25,10,'#527b68');ellipse(x,y-27+bob,22,9,'#b5c9a0');
     path([[x-16,y-28+bob],[x,y-34+bob],[x+16,y-28+bob],[x,y-22+bob]],'#e1e4b4');
     line(x,y-12,x,y-16+bob,'#6e927d',2);
-    if (active || (cutAt && airTime < .24 && !saved.reduced)) {
-      const end = active ? {x:body.x, y:body.y-9} : cutAt;
+    if (!retired && (active || (cutAt && airTime < .24 && !saved.reduced))) {
+      const end = active ? {x:bobX, y:bobY-9} : cutAt;
       const amount = active ? 1 : (1-airTime/.24)**2;
       const tx=x+(end.x-x)*amount, ty=y+4+(end.y-y-4)*amount;
-      line(x,y+4,tx,ty,r.pass===2?'#ff805c':'#fff6d8',3.7);
-      line(x-1,y+5,tx-1,ty,r.pass===2?'#9e4129':'#69806b',1);
+      const weight = compact ? C.clamp(1.17/scale,1,2.1) : 1.08;
+      line(x,y+4,tx,ty,r.pass===2?'#ff805c':'#fff6d8',3.7*weight);
+      line(x-weight,y+5,tx-weight,ty,r.pass===2?'#9e4129':'#577461',1.35*weight);
     }
   }
   function courier(x,y,rotation=0,stretch=1,look=saved.skin) {
@@ -867,6 +1661,7 @@
   }
   function clearRewards() {
     coinTime = hatchTime = 0; $('hatch').hidden = true; $('coin-pop').textContent = '';
+    $('play-ui').classList.remove('feedback');
   }
   function eggAt(level) {
     return level > saved.highLevel ? Math.max(0,stock.buddy.findIndex(b => b.level === level)) : 0;
@@ -938,7 +1733,19 @@
   }
   function follow(x,y) {
     const t=saved.reduced?0:visualTime;
-    if(saved.buddy) companion(saved.buddy,x-43+Math.sin(t*2)*3,y-21+Math.sin(t*4)*4,t);
+    if(!saved.buddy)return;
+    const size=compact?C.clamp(.96/scale,1,1.85):1;
+    const lift=compact?C.clamp((.8-scale)*3,0,1):0;
+    ctx.save();ctx.translate(x-50-lift*9+Math.sin(t*2)*3,y-(32+lift*22)*size+Math.sin(t*4)*4);
+    ctx.scale(size,size);companion(saved.buddy,0,0,t);ctx.restore();
+  }
+  // Increase detail on a phone without changing the physics or the grass contact point.
+  function worldCourier(x,y,rotation) {
+    const demo = mode === 'menu';
+    const size = demo ? (compact ? C.clamp(1.18/scale,1.1,1.82) : 1) :
+      (compact ? C.clamp(1.16/scale,1.05,2.75) : Math.max(1.14,1.16/scale));
+    ctx.save();ctx.translate(x,y-C.RADIUS*(size-1));ctx.scale(size,size);
+    courier(0,0,rotation);ctx.restore();
   }
   function drawTrail(points,id) {
     if(points.length<2)return;
@@ -966,35 +1773,72 @@
   function gemDraw(g) {
     if(g.got)return;
     const x=g.x,y=g.y+(saved.reduced?0:Math.sin(visualTime*3)*3);
+    const size=compact?C.clamp(1.12/scale,1,2.4):1;
+    ctx.save();ctx.translate(x,y);ctx.scale(size,size);ctx.translate(-x,-y);
     ellipse(x,y,16,16,'#fff4aa50');ellipse(x,y,9.3,9.5,'#b8742b');ellipse(x,y-1,8.7,8.7,'#ffe095');
     ellipse(x,y-1,6.5,6.5,'#e7a13a');star(x,y-1,5.5,'#fff6c7');star(x+8,y-8,3,'#fff9d2');
+    ctx.restore();
   }
 
+  function worldPalette() {
+    const next = palettes[Math.floor(count/8)%3];
+    if (!skyTransition) return next;
+    const blend = ease((worldTime-skyTransition.start)/.9);
+    if (blend>=1) { skyTransition=null; return next; }
+    const result = {};
+    for (const key in next) {
+      if (key==='name') continue;
+      const a=parseInt(skyTransition.from[key].slice(1),16), b=parseInt(next[key].slice(1),16);
+      const channel=shift=>Math.round(((a>>shift)&255)*(1-blend)+((b>>shift)&255)*blend);
+      result[key]='#'+((channel(16)<<16)|(channel(8)<<8)|channel(0)).toString(16).padStart(6,'0');
+    }
+    return result;
+  }
   function render() {
     if(!W||!ctx)return;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    const pal=palettes[Math.floor(count/8)%3];background(pal);
+    ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+    const pal=worldPalette();background(pal);
     ctx.save();
-    const menuMobile=mode==='menu'&&W<700&&H>560;
-    const yOffset=(menuMobile?H*(H<700?.86:.76):ground)-410*scale;
+    const yOffset=ground-410*scale;
     const sx=saved.reduced?0:Math.sin(visualTime*50)*shake;
     ctx.translate(-camera*scale+sx,yOffset);ctx.scale(scale,scale);
     if(mode==='menu'){
       const p0={...current,baseX:0,width:155},p1={...target,baseX:270,width:112};
       island(p0,pal,0,true);island(p1,pal,0);
-      const r={ax:52,ay:138,length:225,angle:saved.reduced?.3:Math.sin(introTime*1.1)*.6,omega:0};
-      const demo=C.pose(r);const actual=body;body=demo;anchor(r,true);body=actual;
-      if(!saved.reduced)drawTrail(Array.from({length:16},(_,i)=>({x:demo.x-82+5*i,y:demo.y+6+Math.sin(i*.21)*9})),saved.trail);
+      const phase = introTime*1.18+.35;
+      const r={ax:compact?121:52,ay:138,length:225,angle:saved.reduced?.33:Math.sin(phase)*.64,omega:0};
+      const demo=C.pose(r);anchor(r,true,demo.x,demo.y);
+      if(!saved.reduced)drawTrail(Array.from({length:16},(_,i)=>{
+        const angle=Math.sin(phase-(15-i)*.04)*.64;
+        return {x:r.ax+r.length*Math.sin(angle),y:r.ay+r.length*Math.cos(angle)-5};
+      }),saved.trail);
       follow(demo.x,demo.y);
-      courier(demo.x,demo.y,Math.sin(introTime*1.1)*.18);
-      gemDraw({x:206,y:280,got:false});
+      worldCourier(demo.x,demo.y,r.angle*.27);
+      gemDraw({x:compact?304:206,y:compact?249:280,got:false});
     }else{
-      platforms.forEach(p=>island(p,pal,worldTime));
+      // Draw at the display timestamp even between fixed physics ticks.
+      const lead = mode==='play' ? C.clamp(accumulator,0,C.STEP) : 0;
+      const time = worldTime + lead, age = time-attachedAt;
+      const x = body.x + body.vx*lead, y = body.y + body.vy*lead;
+      // The destination is fully visible from the first frame of every swing.
+      for (const p of platforms) island(p,pal,time);
+      if (upcoming && time > upcoming.time-.24) {
+        ctx.globalAlpha = ease(1-(upcoming.time-time)/.24);
+        island(upcoming.island,pal,time);
+        ctx.globalAlpha = 1;
+      }
       drawTrail(trail,saved.trail);
-      if(body.y<900)follow(body.x,body.y);
+      if (y<900) follow(x,y);
+      ctx.globalAlpha=count ? ease(age/.22) : 1;
       gems.forEach(gemDraw);
-      if(rope&&mode!=='loading')anchor(rope,state!=='flying');
-      if(body.y<900)courier(body.x,body.y,state==='flying'?C.clamp(body.vx*.0006,-.4,.4):rope?-rope.angle*.25:0);
+      if (priorRope && age<.48) {
+        ctx.globalAlpha=1-ease(age/.48);
+        anchor(priorRope,false,x,y,true);
+      }
+      ctx.globalAlpha=count ? ease(age/.14) : 1;
+      if (rope && mode!=='loading') anchor(rope,state!=='flying',x,y);
+      ctx.globalAlpha=1;
+      if (y<900) worldCourier(x,y,accentAngle);
       for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ellipse(p.x,p.y,p.size,p.size*.7,p.color);}ctx.globalAlpha=1;
       for(const r of rings){ctx.strokeStyle='#ffefbb';ctx.globalAlpha=r.life/.45;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(r.x,r.y,10+(1-r.life/.45)*35,3+(1-r.life/.45)*8,0,0,Math.PI*2);ctx.stroke();}ctx.globalAlpha=1;
     }
@@ -1005,12 +1849,21 @@
   $('play').onclick=()=>{ closeModal();startGame(); };$('daily').onclick=()=>{ closeModal();startGame('daily'); };$('how').onclick=howToPlay;
   $('pause').onclick=pauseGame;$('home-brand').onclick=()=>{if(mode==='play')pauseGame();};
   $('sound').onclick=()=>{if(hostPaused)return;saved.effects=!saved.effects;audioInit();updateSoundButton();persist();};
-  document.addEventListener('pointerdown',e=>{
-    if(e.isPrimary===false || (e.button!==undefined && e.button!==0))return;
-    if(e.target!==canvas && !$('swing').contains(e.target) && !$('play-ui').contains(e.target))return;
-    if(mode!=='play' || paused || hostPaused)return;
-    e.preventDefault();cutRope();
-  });
+  // Commit on contact. Only the play surface can cut, never the header or a dialog.
+  function pressToCut(e) {
+    if (mode !== 'play' || paused || hostPaused || !$('overlay').hidden) return;
+    if (e.isPrimary === false || (e.button !== undefined && e.button !== 0)) return;
+    if (e.touches && e.touches.length !== 1) return;
+    if (e.cancelable) e.preventDefault();
+    cutRope();
+  }
+  for (const surface of [canvas, $('play-ui')]) {
+    if (window.PointerEvent) surface.addEventListener('pointerdown',pressToCut);
+    else {
+      surface.addEventListener('touchstart',pressToCut,{passive:false});
+      surface.addEventListener('mousedown',pressToCut);
+    }
+  }
   // Keyboard and assistive clicks have no corresponding pointerdown.
   $('swing').onclick=e=>{if(!e || e.detail===0)cutRope();};
   document.addEventListener('contextmenu',e=>{if(e.target===canvas||$('swing').contains(e.target))e.preventDefault();});
@@ -1018,7 +1871,7 @@
     if(hostPaused)return;
     if(e.key==='Tab'&&!$('overlay').hidden){const focusable=[...$('modal').querySelectorAll('button:not(:disabled)')];if(!focusable.length)return;const first=focusable[0],lastEl=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastEl.focus();}else if(!e.shiftKey&&document.activeElement===lastEl){e.preventDefault();first.focus();}return;}
     if(shopTab) {
-      if(e.code==='Escape'){ e.preventDefault(); leaveShop(); }
+      if(e.code==='Escape')leaveShop();
       return;
     }
     if(e.code==='Escape'||e.code==='KeyP'){if(e.repeat)return;if(paused)resumeGame();else if(!$('overlay').hidden&&mode==='menu')closeModal();else pauseGame();return;}
@@ -1029,32 +1882,55 @@
     }
     if(e.code==='KeyR'&&mode==='over'){e.preventDefault();closeModal();startGame(runType);}
   });
-  addEventListener('resize',resize);
+  addEventListener('resize',requestResize);
+  window.visualViewport?.addEventListener('resize',requestResize);
+  if (window.ResizeObserver) new ResizeObserver(requestResize).observe($('game'));
   function hostPause() {
     if(hostPaused)return;
-    persist();hostPaused=true;$('game').inert=true;cancelAnimationFrame(raf);raf=0;audioState();
+    persist();
+    hostPaused=true;
+    $('game').inert=true;
+    stopLoop();
+    cancelAnimationFrame(resizeFrame); resizeFrame=0;
+    clearTimeout(bufferTimer); clearTimeout(loadTimer);
+    audioState();
   }
   function hostResume() {
-    if(!hostPaused)return;hostPaused=false;$('game').inert=false;
-    audioState();if(!paused)startLoop();
+    if(!hostPaused)return;
+    hostPaused=false;
+    $('game').inert=false;
+    armLoadTimer();
+    if (mode==='loading') { finishLoading(); return; }
+    if (inYT) flushCloud();
+    previousLayout='';
+    audioState(); requestResize(); startLoop();
   }
+  document.addEventListener('click',e=>{
+    if(hostPaused){e.stopImmediatePropagation();e.preventDefault();}
+  },true);
   if(inYT){
     systemAudio=sdk.system.isAudioEnabled();
-    sdk.system.onAudioEnabledChange(enabled=>{systemAudio=enabled;audioState();});
+    sdk.system.onAudioEnabledChange(enabled=>{systemAudio=enabled;if(!hostPaused)audioState();});
     sdk.system.onPause(hostPause);sdk.system.onResume(hostResume);
+    const logError=()=>{if(!hostPaused)sdk.health?.logError();};
+    addEventListener('error',logError);
+    addEventListener('unhandledrejection',logError);
   }else{
     document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='play')pauseGame();hostPause();}else hostResume();});
     addEventListener('blur',()=>{if(mode==='play')pauseGame();});
   }
-  addEventListener('error',()=>{if(inYT)sdk.health?.logError();});
-  // Render the visible loading state first; only signal gameReady after saved state is loaded.
-  resize();
-  requestAnimationFrame(async()=>{
-    sdk?.game.firstFrameReady();
-    await load();
-    $('loading').hidden=true;$('topbar').hidden=false;closeModal();showMenu();
-    sdk?.game.gameReady();
-  });
+  function finishLoading() {
+    if (hostPaused || !loaded || mode!=='loading') return;
+    updateSoundButton();
+    $('loading').hidden=true;
+    $('topbar').hidden=false;
+    showMenu();
+    if(inYT)sdk.game.gameReady();
+  }
+  // The loading screen exists even if the host has not sized the WebView yet.
+  // Waiting for an animation frame here can stall preloading on Android.
+  if(inYT)sdk.game.firstFrameReady();
+  load();
 })();
 
 </script>
