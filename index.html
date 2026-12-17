@@ -725,23 +725,46 @@ body{touch-action:auto;-webkit-touch-callout:none}
     return { x: body.x + body.vx * time, time };
   }
   function platformX(p, t) { return p.baseX + Math.sin(t * p.speed + p.phase) * p.amplitude; }
-  function generateTarget(x, y, index, rand, startTime = 0, previousRight = x) {
+  function platformY(p, t) {
+    return p.bob ? p.y + p.bob*Math.sin(p.liftPhase + t*p.liftSpeed) : p.y;
+  }
+  // Solve the descending crossing against the moving grass. Each iteration
+  // approximates its height by the tangent at the previous estimate.
+  function landingAt(b,p,release) {
+    if(!p.bob) return landingX(b,p.y);
+    let t=Math.max(0,-b.vy/G);
+    for(let i=0;i<3;i++){
+      const angle=p.liftPhase+(release+t)*p.liftSpeed;
+      const slope=p.bob*p.liftSpeed*Math.cos(angle);
+      const height=p.y+p.bob*Math.sin(angle);
+      const v=b.vy-slope, d=v*v-2*G*(b.y+RADIUS-height+slope*t);
+      if(d<0)return null;
+      t=(Math.sqrt(d)-v)/G;
+    }
+    return t>0 ? {time:t,x:b.x+b.vx*t} : null;
+  }
+  function generateTarget(x, y, index, rand, startTime = 0, previousRight = x, points = 0) {
     const tier = Math.min(9,Math.floor(index/5));
     const rhythm = rand(), base = y+RADIUS;
-    const rise = index===0 ? 0 : (index<5 ? 16+index*5 : 40+3*tier) * (.6 + rand()*.4);
+    // Choose motion once per island. The current run's score eases toward
+    // the upper limit, with no sudden speed changes at level boundaries.
+    const pace = 1 - Math.exp(-Math.max(0,points)/270);
+    const speed = 1.03 + .85*pace;
+    const bob = 6 + 8*pace, liftSpeed = 1.34 + .41*pace;
+    const liftPhase = rand()*Math.PI*2 - startTime*liftSpeed;
+    const rise = index===0 ? 0 : (12 + 32*pace) * (.72 + rand()*.28);
     let side = rand()<.5 ? -1 : 1;
-    if (base+side*rise < 344 || base+side*rise > 468) side = -side;
-    const top = base+side*rise;
+    if (base+side*rise < 344+bob || base+side*rise > 468-bob) side = -side;
+    const top = clamp(base+side*rise,344+bob,468-bob);
+    const surface = {y:top,bob,liftSpeed,liftPhase};
     // The painted lawn and the playable landing share one width. Even the
     // late islands leave room for the courier and the gold landing marker.
     const width = index<5 ? [148,136,130,126,122][index] : Math.max(98,122-tier*3.5)+rand()*3;
     // Keep the whole sweep inside the camera and clear of the previous lawn.
     const near = previousRight + 22 + width/2, far = x + 438 - width/2;
-    const pace = Math.min(1, Math.floor(index/3)/6);
-    const sweep = Math.min(57 + 23*pace + rand()*8, (far-near)/2-1);
-    let speed = 4.55 + 3.7*pace + rand()*.6;
+    const sweep = 12 + 21*pace;
     const initialPhase = rand()*2*Math.PI;
-    const margin = 4 + rand()*(index < 3 ? 26 : 18);
+    const margin = 6 + (40 + 14*rand())*(1-pace);
 
     // Predict where the island will be at impact, not at the moment of the
     // cut. Use the same pendulum ticks on both passes as the live game.
@@ -749,7 +772,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     for(let frame=1;!r.expired && frame<=800;frame++){
       const b=swing(r,STEP);
       if(b.vx<=0 || r.expired)continue;
-      const hit=landingX(b,top);
+      const hit=landingAt(b,surface,startTime+frame*STEP);
       if(!hit || hit.time<.12)continue;
       const time=frame*STEP+hit.time, angle=time*speed+initialPhase;
       passes[r.pass-1].push({x:hit.x, b, time, duration:hit.time, frame,
@@ -758,10 +781,9 @@ body{touch-action:auto;-webkit-touch-callout:none}
     // Favour shorter release windows as the route progresses. Always keep
     // a continuous opening and a reachable gold stripe on each forward pass.
     let baseX, phase, amplitude=sweep, bestCost=Infinity;
-    const wanted = 34 - pace*16;
+    const wanted = 72 - pace*40;
     for(let j=0;j<24;j++){
-      // Only shorten the sweep if all eight starting positions would make
-      // a pass too brief. The island keeps the same fast beat.
+      // Shorten travel if necessary without changing the period.
       if(j>0 && j%8===0){
         if(Number.isFinite(bestCost))break;
         amplitude*=.73;
@@ -791,23 +813,20 @@ body{touch-action:auto;-webkit-touch-callout:none}
           longest=Math.max(longest,run);
           hits++;
         }
-        if(longest<12 || closest>14){cost=Infinity;break;}
-        cost+=Math.abs(hits-wanted);
+        if(longest<22 || closest>14){cost=Infinity;break;}
+        cost+=Math.abs(longest-wanted)+.25*Math.abs(hits-wanted);
       }
       if(cost<bestCost){bestCost=cost;baseX=center;phase=initialPhase+shift;}
       if(cost<=5)break;
     }
     if(!Number.isFinite(bestCost)){
-      // On a particularly steep climb, line up the near turn with the two
-      // longest throws. Keep the travel distance and use whole cycles between them.
-      const [a,b]=passes.map(pass=>pass.reduce((u,v)=>u.x>v.x?u:v));
-      const interval=b.time-a.time, turn=2*Math.PI;
-      speed=turn*Math.max(1,Math.round(interval*speed/turn))/interval;
-      phase=-Math.PI/2-a.time*speed;
-      baseX=clamp(Math.min(a.x,b.x)+amplitude-10,near+amplitude,far-amplitude);
+      const reach=Math.min(...passes.map(pass=>Math.max(...pass.map(s=>s.x))));
+      amplitude=clamp((reach-near)/2,2,amplitude);
+      phase=initialPhase;
+      baseX=clamp(reach-amplitude-6,near+amplitude,far-amplitude);
     }
     phase-=startTime*speed;
-    const p={id:index+1,baseX,y:top,width,amplitude,speed,phase,rhythm,seed:rand(),visited:false};
+    const p={id:index+1,baseX,...surface,width,amplitude,speed,phase,rhythm,seed:rand(),visited:false};
     // Put a pickup on a reachable descent, with enough airtime to collect it.
     const score=s=>Math.abs(s.x-platformX(p,startTime+s.time))+Math.max(0,.22-s.duration)*75;
     const best=passes[0].reduce((a,b)=>score(a)<score(b)?a:b);
@@ -816,15 +835,21 @@ body{touch-action:auto;-webkit-touch-callout:none}
     return p;
   }
   function collide(previous, body, p, beforeTime, time) {
-    const a = previous.y + RADIUS - p.y, b = body.y + RADIUS - p.y;
-    if (a > 0 || b < 0 || body.vy <= 0) return null;
+    const a = previous.y + RADIUS - platformY(p,beforeTime);
+    const b = body.y + RADIUS - platformY(p,time);
+    if (a > 0 || b < 0 || b <= a) return null;
     const f = b === a ? 0 : clamp(-a / (b - a), 0, 1);
     const x = previous.x + (body.x - previous.x) * f;
-    const cx = platformX(p, beforeTime + (time - beforeTime) * f);
+    const at = beforeTime + (time - beforeTime) * f;
+    const cx = platformX(p,at), cy = platformY(p,at);
     const edge = Math.abs(x - cx) - p.width / 2;
-    return edge <= -2 ? { x, edge, center: Math.abs(x - cx), cx } : null;
+    return edge <= -2 ? { x, edge, center: Math.abs(x - cx), cx, cy, at } : null;
   }
-  const api = { G, STEP, RADIUS, clamp, random, hash, ropeAt, swing, pose, landingX, platformX, generateTarget, collide };
+  function landingBonus(hit,width,streak){
+    if(hit.center<=Math.min(18,width*.18))return 10+5*Math.min(streak+1,5);
+    return hit.edge > -10 ? 13 : 10;
+  }
+  const api = { G, STEP, RADIUS, clamp, random, hash, ropeAt, swing, pose, landingX, landingAt, platformX, platformY, generateTarget, collide, landingBonus };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SwingCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -883,7 +908,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
   let nextCoin = 0, snapped = false, cutAt = null;
   let runType = 'endless', rng = C.random(1), score = 0, count = 0, perfects = 0, closeCalls = 0, combo = 0;
   let state = 'loading', body = { x: 0, y: 395, vx: 0, vy: 0 }, rope = null, platforms = [], current = null, target = null;
-  let worldTime = 0, visualTime = 0, airTime = 0, particles = [], trail = [], gems = [], rings = [], toastTime = 0, shake = 0;
+  let worldTime = 0, visualTime = 0, airTime = 0, particles = [], trail = [], gems = [], rings = [], toastTime = 0;
   let raf = 0, last = 0, accumulator = 0, introTime = 0, deathReason = '', runBestAtStart = 0, modalFocus = null;
   let audio = null, master = null, systemAudio = true;
   let runCoins = 0, hatchTime = 0, coinTime = 0, shopTab = '', selection = 0, shopOrigin = '';
@@ -1084,7 +1109,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
       viewW = W/scale;
       planView(true);
       if (force || turned || !oldWidth) {
-        camera = swingCamera(body.x);
+        camera = swingCamera();
         cameraMove = null;
         if (state==='flying') beginFlightPan();
       } else {
@@ -1141,36 +1166,31 @@ body{touch-action:auto;-webkit-touch-callout:none}
     if (immediate) { ground = end; groundMove = null; }
     else if (!groundMove) groundMove = {from:ground,to:end,start:worldTime,duration:.42};
   }
-  function swingCamera(x) {
-    // Track a little of the forward arc. Never pull the destination offscreen
-    // on the return pass, even when a companion is following the courier.
-    const dx = Math.max(0,x-rope.ax);
-    const ahead = dx < 60 ? dx*dx/120 : dx-30;
-    return Math.max(rightLimit,rope.ax - safeLeft/scale - restingSlot + ahead*.42);
+  function swingCamera() {
+    // Keep a fixed reference while aiming. The island's visible motion
+    // should come entirely from its drift, even as the courier swings back.
+    return Math.max(rightLimit,rope.ax - safeLeft/scale - restingSlot);
   }
   function beginFlightPan() {
     // A near-apex cut can still land with a small negative horizontal speed.
-    const hit = !snapped && C.landingX({...body,vx:Math.abs(body.vx)},target.y);
+    const hit = !snapped && C.landingAt(body,target,worldTime);
     if (!hit) { cameraMove = null; return; }
     const endX = Math.min(body.x+hit.time*body.vx, target.baseX+target.amplitude+target.width/2);
     const to = Math.max(camera,endX-safeLeft/scale-restingSlot);
-    const speed = .42*C.clamp((body.x-rope.ax)/60,0,1)*Math.max(0,body.vx);
-    // Finish at touchdown, so the very first frame of the next swing has room
-    // for its island. Match the outgoing velocity and ease to rest on arrival.
-    cameraMove = {from:camera,to,start:worldTime,duration:hit.time,
-      tangent:Math.min(speed*hit.time,2*(to-camera))};
-    groundMove = {from:ground,to:groundAt(target.y),start:worldTime,duration:hit.time};
+    // Pan only after release. Ease in and arrive at rest at touchdown.
+    cameraMove = {from:camera,to,start:worldTime,duration:hit.time};
+    groundMove = {from:ground,to:groundAt(C.platformY(target,worldTime+hit.time)),start:worldTime,duration:hit.time};
   }
-  function followFlight(time,x) {
+  function followFlight(time) {
     if (groundMove) {
       const t = (time-groundMove.start)/groundMove.duration;
       ground = groundMove.from + (groundMove.to-groundMove.from)*ease(t);
       if (t>=1) groundMove = null;
     }
-    const goal = state==='swinging' ? swingCamera(x) : (cameraMove?.to ?? camera);
+    const goal = state==='swinging' ? swingCamera() : (cameraMove?.to ?? camera);
     if (cameraMove) {
       const t = C.clamp((time-cameraMove.start)/cameraMove.duration,0,1);
-      camera = cameraMove.from + (goal-cameraMove.from)*ease(t) + (cameraMove.tangent||0)*t*(1-t)*(1-t);
+      camera = cameraMove.from + (goal-cameraMove.from)*ease(t);
       if (t>=1) cameraMove = null;
     } else camera = goal;
     camera = Math.max(camera,rightLimit);
@@ -1186,7 +1206,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     makeNext();
   }
   function makeNext() {
-    target = upcoming?.island ?? C.generateTarget(body.x,body.y,count,rng,worldTime,current.baseX+current.width/2);
+    target = upcoming?.island ?? C.generateTarget(body.x,body.y,count,rng,worldTime,current.baseX+current.width/2,mode==='play'?score:0);
     upcoming = null;
     platforms.push(target);
     while (platforms.length > 4 && (platforms[0].baseX + 180 < camera || platforms.length > 32)) platforms.shift();
@@ -1213,7 +1233,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     closeModal();
     stopLoop();
     runType = type; rng = C.random(type === 'daily' ? C.hash('swingline-' + dayKey()) : (Math.random() * 4294967296) >>> 0);
-    score = count = perfects = closeCalls = combo = runCoins = 0; worldTime = 0; particles = []; trail = []; rings = []; toastTime = shake = 0; deathReason = '';
+    score = count = perfects = closeCalls = combo = runCoins = 0; worldTime = 0; particles = []; trail = []; rings = []; toastTime = 0; deathReason = '';
     mode = 'play'; paused = false; runBestAtStart = saved.best;
     $('overlay').hidden = true; $('menu').hidden = true; $('play-ui').hidden = false; $('hud').hidden = false; $('pause').hidden = false;
     $('toast').classList.remove('visible'); $('combo').textContent = ''; setupWorld();
@@ -1230,7 +1250,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     $('hint-title').setAttribute('data-combo', combo >= 2 ? ' ×' + combo : '');
     const secret = eggAt(target.id);
     $('route-note').textContent = secret ? 'Land on island ' + target.id + ' to hatch the egg.' :
-      gems.length && !gems[0].got ? 'Rare coin in reach.' : count===0 ? 'Aim ahead of the island.' : '';
+      gems.length && !gems[0].got ? 'Rare coin in reach.' : count===0 ? 'Aim for the gold stripe.' : '';
   }
   function updateControls() {
     const flying = state === 'flying', lastPass = rope.pass === 2;
@@ -1276,13 +1296,17 @@ body{touch-action:auto;-webkit-touch-callout:none}
     priorRope = rope;
     attachedAt = worldTime;
     if (!cameraMove) cameraMove = {from:camera,start:worldTime,duration:.48};
-    body.x = hit.x; body.y = target.y - C.RADIUS; body.vx = body.vy = 0; current = target; current.visited = true;
-    current.baseX = hit.cx; current.amplitude = 0;
+    body.x = hit.x; body.y = hit.cy - C.RADIUS; body.vx = body.vy = 0; current = target; current.visited = true;
+    // Anchor the next rope at the actual contact point. Ease the scenery
+    // out of its incoming velocity without dragging the new pendulum along.
+    current.settle = {at:hit.at,
+      vx:current.amplitude*current.speed*Math.cos(hit.at*current.speed+current.phase),
+      vy:current.bob*current.liftSpeed*Math.cos(hit.at*current.liftSpeed+current.liftPhase)};
+    current.baseX = hit.cx; current.y = hit.cy; current.amplitude = current.bob = 0;
     count++; saved.total++;
-    const perfect = hit.center <= Math.min(18, current.width * .18), close = hit.edge > -10;
-    let bonus = 10;
-    if (perfect) { perfects++; combo++; bonus += 5 * Math.min(combo, 5); toast(combo >= 3 ? 'Unstoppable!' : 'Perfect landing!', '+' + bonus + (combo > 1 ? ' · ' + combo + ' IN A ROW' : ' · RIGHT ON THE MARK')); sound('perfect'); burst(body.x, body.y, '#ffe3a0', 24); }
-    else if (close) { closeCalls++; combo = 0; bonus += 3; toast('Just made it!', '+13 · THAT WAS CLOSE'); sound('land'); burst(body.x, body.y, '#fff7db', 16); if (!saved.reduced) shake = 3; }
+    const bonus=C.landingBonus(hit,current.width,combo), perfect=bonus>=15, close=bonus===13;
+    if (perfect) { perfects++; combo++; toast(combo >= 3 ? 'Unstoppable!' : 'Perfect landing!', '+' + bonus + (combo > 1 ? ' · ' + combo + ' IN A ROW' : ' · RIGHT ON THE MARK')); sound('perfect'); burst(body.x, body.y, '#ffe3a0', 24); }
+    else if (close) { closeCalls++; combo = 0; toast('Just made it!', '+13 · THAT WAS CLOSE'); sound('land'); burst(body.x, body.y, '#fff7db', 16); }
     else { combo = 0; toast('Beautiful.', '+10 · KEEP THE RHYTHM'); sound('land'); burst(body.x, body.y, '#e8eed0', 10); }
     if (perfect && ++saved.perfectBank === 3) {
       saved.perfectBank = 0; earn(1);
@@ -1464,7 +1488,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     openModal(`<div class="kicker">TWO SWINGS. ONE CUT.</div><h2>Catch the rhythm.</h2>
       <ol class="how-steps"><li><strong>Watch the swing.</strong>The courier swings automatically. The rope shortens as you go.</li>
       <li><strong>Cut with one tap.</strong>Tap the sky or press Space as you swing forward. You get two passes before the rope snaps.</li>
-      <li><strong>Lead the island.</strong>Aim where the grass will be when you land. Hit the gold stripe for a perfect landing.</li></ol>
+      <li><strong>Watch the island.</strong>It floats up and down as it drifts. Land on the gold stripe for a perfect landing.</li></ol>
       <p>Catch rare coins in the air. Every third perfect landing earns an extra coin, even across runs. Hatch eggs at levels 2, 10 and 50 in one run.</p>
       <button class="primary" id="got-it">Let's swing</button><button class="secondary" id="close-help">Back</button>`);
     $('got-it').onclick = () => { closeModal(); startGame(); }; $('close-help').onclick = closeModal;
@@ -1481,14 +1505,16 @@ body{touch-action:auto;-webkit-touch-callout:none}
   // landing to bring the following island into view before the rope catches.
   function previewLanding() {
     const probe = {...body};
-    let time = worldTime;
+    let time = worldTime, pickup = 0;
     for (let i=0; i<4/C.STEP; i++,time+=C.STEP) {
       const hit = advanceFlight(probe,time,C.STEP);
       if (hit) {
-        upcoming = {time, island:C.generateTarget(hit.x,target.y-C.RADIUS,count+1,rng,time,hit.cx+target.width/2)};
+        const nextScore=score+pickup+C.landingBonus(hit,target.width,combo);
+        upcoming = {time, island:C.generateTarget(hit.x,hit.cy-C.RADIUS,count+1,rng,time,hit.cx+target.width/2,nextScore)};
         return;
       }
-      if (probe.vy>0 && probe.y+C.RADIUS>target.y) return;
+      if (!pickup && gems.some(g=>!g.got && Math.hypot(probe.x-g.x,probe.y-g.y)<22))pickup=3;
+      if (probe.vy>0 && probe.y+C.RADIUS>target.y+target.bob) return;
     }
   }
   function step(dt) {
@@ -1504,9 +1530,9 @@ body{touch-action:auto;-webkit-touch-callout:none}
       const hit = advanceFlight(body,worldTime,dt);
       airTime += dt;
       if (!snapped && hit) { land(hit); return; }
-      if (!snapped && previousY + C.RADIUS <= target.y && body.y + C.RADIUS > target.y && body.vy > 0) {
+      if (!snapped && previousY + C.RADIUS <= C.platformY(target,worldTime-dt) && body.y + C.RADIUS > C.platformY(target,worldTime)) {
         const miss = Math.abs(body.x - C.platformX(target, worldTime)) - target.width / 2;
-        if (miss > -2 && miss < 26) { toast('So close!', 'JUST OFF THE EDGE'); deathReason = 'Just missed the edge. You had the right idea.'; if (!saved.reduced) shake = 2; }
+        if (miss > -2 && miss < 26) { toast('So close!', 'JUST OFF THE EDGE'); deathReason = 'Just missed the edge. You had the right idea.'; }
       }
       for (const gem of gems) if (!snapped && !gem.got && Math.hypot(body.x - gem.x, body.y - gem.y) < 22) { gem.got = true; score += 3; earn(1); sound('gem'); burst(gem.x, gem.y, '#ffe09a', 10); saved.best = Math.max(saved.best, score); updateHUD(); saveAfterFrame(); }
       if (body.y > Math.max(current.y, target.y) + 290 || airTime > 4) endRun();
@@ -1523,7 +1549,6 @@ body{touch-action:auto;-webkit-touch-callout:none}
       $('toast').classList.remove('visible');
       if (hatchTime <= 0) $('play-ui').classList.remove('feedback');
     }
-    shake *= Math.exp(-dt * 15);
     for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 160 * dt; p.life -= dt; }
     if (particles.length) particles = particles.filter(p => p.life > 0);
     for (const r of rings) r.life -= dt;
@@ -1544,7 +1569,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
       accumulator += dt;
       while (accumulator + 1e-10 >= C.STEP && mode === 'play') { step(C.STEP); accumulator -= C.STEP; }
       const lead = Math.max(0,accumulator);
-      followFlight(worldTime+lead,body.x+body.vx*lead);
+      followFlight(worldTime+lead);
       const angle = state === 'flying' ? C.clamp(body.vx*.0006,-.4,.4) : -rope.angle*.25;
       accentAngle += (angle-accentAngle)*(1-Math.exp(-dt*18));
     }
@@ -1615,7 +1640,14 @@ body{touch-action:auto;-webkit-touch-callout:none}
   }
   function tree(x,y,h,color) { line(x,y-h*.1,x,y+4,color,2);path([[x,y-h],[x-h*.28,y-h*.35],[x-h*.13,y-h*.35],[x-h*.4,y],[x+h*.4,y],[x+h*.13,y-h*.35],[x+h*.28,y-h*.35]],color); }
   function island(p,pal,time,hero=false) {
-    const x=C.platformX(p,time),y=p.y,w=p.width;
+    let x=C.platformX(p,time), y=C.platformY(p,time);
+    const w=p.width;
+    if(p.settle){
+      const age=Math.max(0,time-p.settle.at);
+      const coast=age*Math.exp(-6*age);
+      x+=p.settle.vx*coast;
+      y+=p.settle.vy*coast;
+    }
     if(x+w<camera-100||x-w>camera+viewW+100)return;
     const depth=58+w*.22;
     const waiting = mode==='play' && !p.visited && eggAt(p.id);
@@ -1648,10 +1680,13 @@ body{touch-action:auto;-webkit-touch-callout:none}
     }
     if(p.amplitude){
       const velocity=Math.cos(time*p.speed+p.phase);
+      const opacity=ctx.globalAlpha;
+      ctx.globalAlpha*=ease(Math.abs(velocity)/.45);
       const tip=Math.sign(velocity)*(7+11*Math.abs(velocity));
       line(x-tip,y+44,x+tip,y+44,'#fffde7',3);
       line(x+tip,y+44,x+tip-Math.sign(tip)*8,y+37,'#fffde7',3);
       line(x+tip,y+44,x+tip-Math.sign(tip)*8,y+51,'#fffde7',3);
+      ctx.globalAlpha=opacity;
     }
     if(p.id>0){
       ctx.fillStyle='#203f39';
@@ -1850,10 +1885,9 @@ body{touch-action:auto;-webkit-touch-callout:none}
     const pal=worldPalette();background(pal);
     ctx.save();
     const yOffset=ground-410*scale;
-    const sx=saved.reduced?0:Math.sin(visualTime*50)*shake;
-    ctx.translate(-camera*scale+sx,yOffset);ctx.scale(scale,scale);
+    ctx.translate(-camera*scale,yOffset);ctx.scale(scale,scale);
     if(mode==='menu'){
-      const p0={...current,baseX:0,width:155},p1={...target,baseX:270,width:148,amplitude:0};
+      const p0={...current,baseX:0,width:155},p1={...target,baseX:270,width:148,amplitude:0,bob:0};
       island(p0,pal,0,true);island(p1,pal,0);
       const phase = introTime*1.18+.35;
       const r={ax:compact?121:52,ay:138,length:225,angle:saved.reduced?.33:Math.sin(phase)*.64,omega:0};
