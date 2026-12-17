@@ -725,41 +725,50 @@ body{touch-action:auto;-webkit-touch-callout:none}
     return { x: body.x + body.vx * time, time };
   }
   function platformX(p, t) { return p.baseX + Math.sin(t * p.speed + p.phase) * p.amplitude; }
-  function generateTarget(x, y, index, rand, startTime = 0) {
+  function generateTarget(x, y, index, rand, startTime = 0, previousRight = x) {
     const tier = Math.min(9,Math.floor(index/5));
     const rhythm = rand(), base = y+RADIUS;
     const rise = index===0 ? 0 : (index<5 ? 16+index*5 : 40+3*tier) * (.6 + rand()*.4);
     let side = rand()<.5 ? -1 : 1;
     if (base+side*rise < 344 || base+side*rise > 468) side = -side;
     const top = base+side*rise;
-    const width = index<5 ? [76,64,58,54,50][index] : Math.max(32,50-tier*3.5)+rand()*3;
+    // The painted lawn and the playable landing share one width. Even the
+    // late islands leave room for the courier and the gold landing marker.
+    const width = index<5 ? [148,136,130,126,122][index] : Math.max(98,122-tier*3.5)+rand()*3;
+    const nearestCenter = previousRight + 22 + width/2;
     const moving = index>=3 && (index===3 || index%3===2 || rand()<Math.min(.78,.17+tier*.09));
-    const amplitude = moving ? 11+tier*1.65+rand()*5 : 0;
+    let amplitude = moving ? 11+tier*1.65+rand()*5 : 0;
     const speed = 1.23+tier*.11+rand()*.36;
     const phase = rand()*Math.PI*2 - startTime*speed;
     // Build both forward passes with the live winch physics. A moving island
     // must have a genuine landing window on each pass, even after reeling in.
-    const r=ropeAt(x,y,index,rhythm), passes=[[],[]];
+    const r=ropeAt(x,y,index,rhythm), passes=[[],[]], range=[0,0];
     for(let frame=1;!r.expired && frame<=800;frame++){
       const b=swing(r,STEP);
       if(b.vx<=0)continue;
       const hit=landingX(b,top);
       if(!hit)continue;
       const time=startTime+frame*STEP+hit.time;
-      passes[r.pass-1].push({x:hit.x-amplitude*Math.sin(time*speed+phase), b, duration:hit.time, frame});
+      if(hit.time>=.12)range[r.pass-1]=Math.max(range[r.pass-1],hit.x-x);
+      passes[r.pass-1].push({x:hit.x, drift:Math.sin(time*speed+phase), b, duration:hit.time, frame});
     }
+    // After a near-edge landing, limit drift so the new island clears the
+    // previous one at its closest and stays reachable at its farthest.
+    const spare = x + Math.min(...range) - nearestCenter;
+    amplitude = Math.min(amplitude,Math.max(0,spare*.5));
+    for(const pass of passes)for(const s of pass)s.x -= amplitude*s.drift;
     const peaks=passes.map(samples=>Math.max(...samples.map(v=>v.x)));
     const reach=Math.min(...peaks)-x;
     // Mix near and far targets, rather than putting every island at maximum range.
     const fraction = index===0 ? .94 : index===1 ? .71+rand()*.06 :
       index%3===0 ? .93+rand()*.05 : index%3===1 ? .68+rand()*.08 : .74+rand()*.19;
-    const ideal=x+Math.max(150,reach*fraction);
+    const ideal=Math.max(nearestCenter+amplitude, x+150, x+reach*fraction);
     const safe = (samples,center) => {
       let previous=0,run=0;
       for(const s of samples) {
         if(s.frame!==previous+1)run=0;
         previous=s.frame;
-        if(s.duration<.12 || Math.abs(s.x-center)>width/2-4)run=0;
+        if(s.duration<.12 || Math.abs(s.x-center)>18)run=0;
         else if(++run>=6)return true;
       }
       return false;
@@ -767,7 +776,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     let baseX=ideal;
     for(let j=0;j<=48;j++) {
       const candidate=ideal+(j%2?-1:1)*Math.ceil(j/2)*3;
-      if(candidate-x<145 || candidate-x>reach+2)continue;
+      if(candidate < nearestCenter+amplitude || candidate-x<145 || candidate-x>reach+4)continue;
       if(passes.every(pass=>safe(pass,candidate))) {baseX=candidate;break;}
     }
     const p={id:index+1,baseX,y:top,width,amplitude,speed,phase,rhythm,seed:rand(),visited:false};
@@ -1097,9 +1106,9 @@ body{touch-action:auto;-webkit-touch-callout:none}
   }
   function planView(immediate = false) {
     const span = safeWidth/scale;
-    const edge = target.baseX + target.amplitude + Math.max(target.width*.6 + 8,target.width*.32 + 22);
+    const edge = target.baseX + target.amplitude + Math.max(target.width/2+5,target.width*.32+22);
     rightLimit = edge + 16 - (safeLeft+safeWidth)/scale;
-    restingSlot = Math.max(302,span*(wide ? .37 : .35));
+    restingSlot = Math.max(290,span*(wide ? .37 : .35));
     const end = groundAt(current.y);
     if (immediate) { ground = end; groundMove = null; }
     else if (!groundMove) groundMove = {from:ground,to:end,start:worldTime,duration:.42};
@@ -1149,7 +1158,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     makeNext();
   }
   function makeNext() {
-    target = upcoming?.island ?? C.generateTarget(body.x, body.y, count, rng, worldTime);
+    target = upcoming?.island ?? C.generateTarget(body.x,body.y,count,rng,worldTime,current.baseX+current.width/2);
     upcoming = null;
     platforms.push(target);
     while (platforms.length > 4 && (platforms[0].baseX + 180 < camera || platforms.length > 32)) platforms.shift();
@@ -1448,7 +1457,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     for (let i=0; i<4/C.STEP; i++,time+=C.STEP) {
       const hit = advanceFlight(probe,time,C.STEP);
       if (hit) {
-        upcoming = {time, island:C.generateTarget(hit.x,target.y-C.RADIUS,count+1,rng,time)};
+        upcoming = {time, island:C.generateTarget(hit.x,target.y-C.RADIUS,count+1,rng,time,hit.cx+target.width/2)};
         return;
       }
       if (probe.vy>0 && probe.y+C.RADIUS>target.y) return;
@@ -1580,20 +1589,27 @@ body{touch-action:auto;-webkit-touch-callout:none}
   function island(p,pal,time,hero=false) {
     const x=C.platformX(p,time),y=p.y,w=p.width;
     if(x+w<camera-100||x-w>camera+viewW+100)return;
-    const depth=55+w*.35;
+    const depth=58+w*.22;
     const waiting = mode==='play' && !p.visited && eggAt(p.id);
     if(waiting){
       const size=compact?C.clamp(.85/scale,1.15,1.85):1.15;
       egg(waiting,x+Math.min(21,w*.24),y-17*size,size);
     }
-    ellipse(x+8,y+depth+35,w*.6,8,'#4c796414');
+    ellipse(x,y+depth+32,w*.46,8,'#4c79641c');
     path([[x-w/2,y],[x+w/2,y],[x+w*.43,y+38],[x+w*.18,y+depth*.8],[x+w*.02,y+depth],[x-w*.28,y+depth*.62],[x-w*.49,y+28]],pal.rock);
     path([[x-w*.05,y+8],[x+w/2,y+3],[x+w*.43,y+38],[x+w*.18,y+depth*.8],[x+w*.02,y+depth]],pal.dark);
     path([[x-w*.5,y+8],[x-w*.12,y+17],[x-w*.3,y+depth*.6],[x-w*.49,y+28]],'#ffffff22');
     path([[x+w*.04,y+23],[x+w*.28,y+43],[x+w*.11,y+60]],'#ffffff19');
-    rounded(x-w/2-3,y-5,w+6,12,5,pal.grass);
-    line(x-w/2+3,y-5,x+w/2-3,y-5,'#cfdb9b',3);
-    for(let i=0;i<5;i++){const bx=x-w*.43+i*w*.19;const h=5+((i*11+p.seed*20)%8);line(bx,y-5,bx-2,y-5-h,pal.grass,2);line(bx,y-5,bx+3,y-7-h*.5,pal.grass,1.5);}
+    rounded(x-w/2-3,y-5,w+6,15,6,'#365a43');
+    rounded(x-w/2-3,y-6,w+6,12,5,pal.grass);
+    line(x-w/2+2,y-5,x+w/2-2,y-5,'#d0e892',4);
+    for(let i=0;i<8;i++){
+      const bx=x+w*(i<4 ? -.45+i*.075 : .225+(i-4)*.075);
+      const h=4+((i*11+p.seed*20)%8);
+      line(bx,y-6,bx-2,y-6-h,pal.grass,2.4);
+      line(bx,y-6,bx+3,y-8-h*.5,pal.grass,1.8);
+      if ((i+p.id)%4===1) ellipse(bx-2,y-6-h,2.8,2.8,'#fff0ac');
+    }
     if(p.id%3===0||hero){tree(x-w*.3,y-6,31+12*p.seed,pal.grass);tree(x-w*.35-9,y-5,21,pal.grass);}
     if(!waiting && (p.id%5===0||p.id===1)){const fx=x+w*.32;line(fx,y-4,fx,y-49,'#5b7960',2.4);path([[fx,y-49],[fx+22,y-45+(saved.reduced?0:Math.sin(visualTime*3)*2)],[fx+17,y-32],[fx,y-35]],p.visited?'#d9e1ba':'#ef805b');ellipse(fx,y-50,2.6,2.6,'#ffecc1');}
     if(!p.visited){
@@ -1602,12 +1618,12 @@ body{touch-action:auto;-webkit-touch-callout:none}
       rounded(x-stripe,y-(compact?7:5),2*stripe,compact?7:5,2,'#ffdf75');
       ellipse(x,y+6,3,2,'#ffe9a4');
     }
-    if(p.amplitude){line(x-12,y+32,x+12,y+32,'#ffffffaa',1.8);line(x-12,y+32,x-7,y+28,'#ffffffaa',1.8);line(x+12,y+32,x+7,y+36,'#ffffffaa',1.8);}
+    if(p.amplitude){line(x-15,y+40,x+15,y+40,'#fffde7',2.6);line(x-15,y+40,x-9,y+35,'#fffde7',2.6);line(x+15,y+40,x+9,y+45,'#fffde7',2.6);}
     if(p.id>0){
-      ctx.fillStyle=compact?'#294d42':'#fffce0b0';
-      const size = compact ? C.clamp(12/scale,11,23) : 11;
+      ctx.fillStyle='#203f39';
+      const size = compact ? C.clamp(12/scale,13,23) : 14;
       ctx.font='bold '+size+'px Trebuchet MS, sans-serif';ctx.textAlign='center';
-      ctx.fillText(String(p.id).padStart(2,'0'),x,y+(compact?25:23),w*.68);
+      ctx.fillText(String(p.id).padStart(2,'0'),x,y+31,w*.68);
     }
     // Tiny hanging vines and a detached stone make the islands feel weightless.
     ctx.strokeStyle=pal.grass;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-w*.4,y+10);ctx.quadraticCurveTo(x-w*.47,y+40,x-w*.34,y+52);ctx.stroke();ellipse(x-w*.38,y+35,4,2,pal.grass);
@@ -1734,16 +1750,16 @@ body{touch-action:auto;-webkit-touch-callout:none}
   function follow(x,y) {
     const t=saved.reduced?0:visualTime;
     if(!saved.buddy)return;
-    const size=compact?C.clamp(.96/scale,1,1.85):1;
+    const size=compact?C.clamp(.70/scale,.88,1.55):.88;
     const lift=compact?C.clamp((.8-scale)*3,0,1):0;
-    ctx.save();ctx.translate(x-50-lift*9+Math.sin(t*2)*3,y-(32+lift*22)*size+Math.sin(t*4)*4);
+    ctx.save();ctx.translate(x-46-lift*6+Math.sin(t*2)*3,y-(32+lift*16)*size+Math.sin(t*4)*4);
     ctx.scale(size,size);companion(saved.buddy,0,0,t);ctx.restore();
   }
-  // Increase detail on a phone without changing the physics or the grass contact point.
+  // Keep the courier legible but leave a few body widths of grass to aim at.
   function worldCourier(x,y,rotation) {
     const demo = mode === 'menu';
-    const size = demo ? (compact ? C.clamp(1.18/scale,1.1,1.82) : 1) :
-      (compact ? C.clamp(1.16/scale,1.05,2.75) : Math.max(1.14,1.16/scale));
+    const size = demo ? (compact ? C.clamp(.95/scale,1,1.58) : 1) :
+      (compact ? C.clamp(.88/scale,1,2.13) : Math.max(1,.88/scale));
     ctx.save();ctx.translate(x,y-C.RADIUS*(size-1));ctx.scale(size,size);
     courier(0,0,rotation);ctx.restore();
   }
@@ -1803,7 +1819,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     const sx=saved.reduced?0:Math.sin(visualTime*50)*shake;
     ctx.translate(-camera*scale+sx,yOffset);ctx.scale(scale,scale);
     if(mode==='menu'){
-      const p0={...current,baseX:0,width:155},p1={...target,baseX:270,width:112};
+      const p0={...current,baseX:0,width:155},p1={...target,baseX:270,width:148};
       island(p0,pal,0,true);island(p1,pal,0);
       const phase = introTime*1.18+.35;
       const r={ax:compact?121:52,ay:138,length:225,angle:saved.reduced?.33:Math.sin(phase)*.64,omega:0};
