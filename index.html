@@ -735,53 +735,81 @@ body{touch-action:auto;-webkit-touch-callout:none}
     // The painted lawn and the playable landing share one width. Even the
     // late islands leave room for the courier and the gold landing marker.
     const width = index<5 ? [148,136,130,126,122][index] : Math.max(98,122-tier*3.5)+rand()*3;
-    const nearestCenter = previousRight + 22 + width/2;
-    const moving = index>=3 && (index===3 || index%3===2 || rand()<Math.min(.78,.17+tier*.09));
-    let amplitude = moving ? 11+tier*1.65+rand()*5 : 0;
-    const speed = 1.23+tier*.11+rand()*.36;
-    const phase = rand()*Math.PI*2 - startTime*speed;
-    // Build both forward passes with the live winch physics. A moving island
-    // must have a genuine landing window on each pass, even after reeling in.
-    const r=ropeAt(x,y,index,rhythm), passes=[[],[]], range=[0,0];
+    // Keep the whole sweep inside the camera and clear of the previous lawn.
+    const near = previousRight + 22 + width/2, far = x + 438 - width/2;
+    const pace = Math.min(1, Math.floor(index/3)/6);
+    const sweep = Math.min(57 + 23*pace + rand()*8, (far-near)/2-1);
+    let speed = 4.55 + 3.7*pace + rand()*.6;
+    const initialPhase = rand()*2*Math.PI;
+    const margin = 4 + rand()*(index < 3 ? 26 : 18);
+
+    // Predict where the island will be at impact, not at the moment of the
+    // cut. Use the same pendulum ticks on both passes as the live game.
+    const r=ropeAt(x,y,index,rhythm), passes=[[],[]];
     for(let frame=1;!r.expired && frame<=800;frame++){
       const b=swing(r,STEP);
-      if(b.vx<=0)continue;
+      if(b.vx<=0 || r.expired)continue;
       const hit=landingX(b,top);
-      if(!hit)continue;
-      const time=startTime+frame*STEP+hit.time;
-      if(hit.time>=.12)range[r.pass-1]=Math.max(range[r.pass-1],hit.x-x);
-      passes[r.pass-1].push({x:hit.x, drift:Math.sin(time*speed+phase), b, duration:hit.time, frame});
+      if(!hit || hit.time<.12)continue;
+      const time=frame*STEP+hit.time, angle=time*speed+initialPhase;
+      passes[r.pass-1].push({x:hit.x, b, time, duration:hit.time, frame,
+        sin:Math.sin(angle), cos:Math.cos(angle)});
     }
-    // After a near-edge landing, limit drift so the new island clears the
-    // previous one at its closest and stays reachable at its farthest.
-    const spare = x + Math.min(...range) - nearestCenter;
-    amplitude = Math.min(amplitude,Math.max(0,spare*.5));
-    for(const pass of passes)for(const s of pass)s.x -= amplitude*s.drift;
-    const peaks=passes.map(samples=>Math.max(...samples.map(v=>v.x)));
-    const reach=Math.min(...peaks)-x;
-    // Mix near and far targets, rather than putting every island at maximum range.
-    const fraction = index===0 ? .94 : index===1 ? .71+rand()*.06 :
-      index%3===0 ? .93+rand()*.05 : index%3===1 ? .68+rand()*.08 : .74+rand()*.19;
-    const ideal=Math.max(nearestCenter+amplitude, x+150, x+reach*fraction);
-    const safe = (samples,center) => {
-      let previous=0,run=0;
-      for(const s of samples) {
-        if(s.frame!==previous+1)run=0;
-        previous=s.frame;
-        if(s.duration<.12 || Math.abs(s.x-center)>18)run=0;
-        else if(++run>=6)return true;
+    // Favour shorter release windows as the route progresses. Always keep
+    // a continuous opening and a reachable gold stripe on each forward pass.
+    let baseX, phase, amplitude=sweep, bestCost=Infinity;
+    const wanted = 34 - pace*16;
+    for(let j=0;j<24;j++){
+      // Only shorten the sweep if all eight starting positions would make
+      // a pass too brief. The island keeps the same fast beat.
+      if(j>0 && j%8===0){
+        if(Number.isFinite(bestCost))break;
+        amplitude*=.73;
       }
-      return false;
-    };
-    let baseX=ideal;
-    for(let j=0;j<=48;j++) {
-      const candidate=ideal+(j%2?-1:1)*Math.ceil(j/2)*3;
-      if(candidate < nearestCenter+amplitude || candidate-x<145 || candidate-x>reach+4)continue;
-      if(passes.every(pass=>safe(pass,candidate))) {baseX=candidate;break;}
+      const low=near+amplitude, high=far-amplitude;
+      const shift=(j%8)*Math.PI/4, sn=amplitude*Math.sin(shift), cs=amplitude*Math.cos(shift);
+      let limit=high;
+      for(const pass of passes){
+        let peak=-Infinity;
+        for(const s of pass){
+          s.center=s.x-s.sin*cs-s.cos*sn;
+          peak=Math.max(peak,s.center);
+        }
+        limit=Math.min(limit,peak);
+      }
+      if(limit<low-12)continue;
+      const center=clamp(limit-margin,low,high);
+      let cost=0;
+      for(const pass of passes){
+        let run=0,longest=0,hits=0,previous=-1,closest=Infinity;
+        for(const s of pass){
+          const error=Math.abs(s.center-center);
+          closest=Math.min(closest,error);
+          if(error>width/2-4)continue;
+          run=s.frame===previous+1 ? run+1 : 1;
+          previous=s.frame;
+          longest=Math.max(longest,run);
+          hits++;
+        }
+        if(longest<12 || closest>14){cost=Infinity;break;}
+        cost+=Math.abs(hits-wanted);
+      }
+      if(cost<bestCost){bestCost=cost;baseX=center;phase=initialPhase+shift;}
+      if(cost<=5)break;
     }
+    if(!Number.isFinite(bestCost)){
+      // On a particularly steep climb, line up the near turn with the two
+      // longest throws. Keep the travel distance and use whole cycles between them.
+      const [a,b]=passes.map(pass=>pass.reduce((u,v)=>u.x>v.x?u:v));
+      const interval=b.time-a.time, turn=2*Math.PI;
+      speed=turn*Math.max(1,Math.round(interval*speed/turn))/interval;
+      phase=-Math.PI/2-a.time*speed;
+      baseX=clamp(Math.min(a.x,b.x)+amplitude-10,near+amplitude,far-amplitude);
+    }
+    phase-=startTime*speed;
     const p={id:index+1,baseX,y:top,width,amplitude,speed,phase,rhythm,seed:rand(),visited:false};
     // Put a pickup on a reachable descent, with enough airtime to collect it.
-    const score=s=>Math.abs(s.x-baseX)+Math.max(0,.22-s.duration)*75;
+    const score=s=>Math.abs(s.x-platformX(p,startTime+s.time))+Math.max(0,.22-s.duration)*75;
     const best=passes[0].reduce((a,b)=>score(a)<score(b)?a:b);
     const t=best.duration*.77, b=best.b;
     p.pickup={x:b.x+b.vx*t,y:b.y+b.vy*t+.5*G*t*t};
@@ -1202,7 +1230,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     $('hint-title').setAttribute('data-combo', combo >= 2 ? ' ×' + combo : '');
     const secret = eggAt(target.id);
     $('route-note').textContent = secret ? 'Land on island ' + target.id + ' to hatch the egg.' :
-      gems.length && !gems[0].got ? 'Rare coin in reach.' : target.amplitude ? 'Drifting island' : '';
+      gems.length && !gems[0].got ? 'Rare coin in reach.' : count===0 ? 'Aim ahead of the island.' : '';
   }
   function updateControls() {
     const flying = state === 'flying', lastPass = rope.pass === 2;
@@ -1436,7 +1464,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     openModal(`<div class="kicker">TWO SWINGS. ONE CUT.</div><h2>Catch the rhythm.</h2>
       <ol class="how-steps"><li><strong>Watch the swing.</strong>The courier swings automatically. The rope shortens as you go.</li>
       <li><strong>Cut with one tap.</strong>Tap the sky or press Space as you swing forward. You get two passes before the rope snaps.</li>
-      <li><strong>Stick the landing.</strong>Land on the grass to catch the next rope. The gold stripe marks the perfect zone.</li></ol>
+      <li><strong>Lead the island.</strong>Aim where the grass will be when you land. Hit the gold stripe for a perfect landing.</li></ol>
       <p>Catch rare coins in the air. Every third perfect landing earns an extra coin, even across runs. Hatch eggs at levels 2, 10 and 50 in one run.</p>
       <button class="primary" id="got-it">Let's swing</button><button class="secondary" id="close-help">Back</button>`);
     $('got-it').onclick = () => { closeModal(); startGame(); }; $('close-help').onclick = closeModal;
@@ -1618,7 +1646,13 @@ body{touch-action:auto;-webkit-touch-callout:none}
       rounded(x-stripe,y-(compact?7:5),2*stripe,compact?7:5,2,'#ffdf75');
       ellipse(x,y+6,3,2,'#ffe9a4');
     }
-    if(p.amplitude){line(x-15,y+40,x+15,y+40,'#fffde7',2.6);line(x-15,y+40,x-9,y+35,'#fffde7',2.6);line(x+15,y+40,x+9,y+45,'#fffde7',2.6);}
+    if(p.amplitude){
+      const velocity=Math.cos(time*p.speed+p.phase);
+      const tip=Math.sign(velocity)*(7+11*Math.abs(velocity));
+      line(x-tip,y+44,x+tip,y+44,'#fffde7',3);
+      line(x+tip,y+44,x+tip-Math.sign(tip)*8,y+37,'#fffde7',3);
+      line(x+tip,y+44,x+tip-Math.sign(tip)*8,y+51,'#fffde7',3);
+    }
     if(p.id>0){
       ctx.fillStyle='#203f39';
       const size = compact ? C.clamp(12/scale,13,23) : 14;
@@ -1819,7 +1853,7 @@ body{touch-action:auto;-webkit-touch-callout:none}
     const sx=saved.reduced?0:Math.sin(visualTime*50)*shake;
     ctx.translate(-camera*scale+sx,yOffset);ctx.scale(scale,scale);
     if(mode==='menu'){
-      const p0={...current,baseX:0,width:155},p1={...target,baseX:270,width:148};
+      const p0={...current,baseX:0,width:155},p1={...target,baseX:270,width:148,amplitude:0};
       island(p0,pal,0,true);island(p1,pal,0);
       const phase = introTime*1.18+.35;
       const r={ax:compact?121:52,ay:138,length:225,angle:saved.reduced?.33:Math.sin(phase)*.64,omega:0};
